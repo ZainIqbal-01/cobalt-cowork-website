@@ -1342,7 +1342,8 @@ document.documentElement.classList.add('js');
     const first = data.name.split(' ')[0];
     const details = cfg.fields.filter(f => !['name', 'phone'].includes(f.name) && data[f.name]).map(f => `${f.label.replace(/\?.*$/, '').replace(' (optional)', '')}: ${data[f.name]}`).join('\n');
     document.getElementById('done-title').textContent = `You're in, ${first}.`;
-    document.getElementById('done-text').textContent = ok ? cfg.done : "Our form had a hiccup, so please send it on WhatsApp below and we'll take it from there.";
+    const noSheet = !LEADS_URL && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // preview hosting: WhatsApp is the only inbox
+    document.getElementById('done-text').textContent = ok ? cfg.done : noSheet ? 'One last step: send your details on WhatsApp and we will confirm.' : "Our form had a hiccup, so please send it on WhatsApp below and we'll take it from there.";
     const waLink = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Cobalt, I'm ${data.name}. ${cfg.title}.\n${details}`)}`;
     document.getElementById('done-wa').href = waLink;
     form.hidden = true; doneBox.hidden = false;
