@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /site-test.js
+
+# AI search and answer engines are welcome
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# Add once the domain is live:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
