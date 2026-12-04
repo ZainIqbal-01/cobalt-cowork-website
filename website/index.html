@@ -28,7 +28,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+<!-- Fonts load in the background: a slow font server must never hold up the page -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"></noscript>
 <link rel="preload" as="image" media="(min-width: 861px)" href="img/hero-desk-2000.webp" imagesrcset="img/hero-desk-1280.webp 1280w, img/hero-desk-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" media="(max-width: 860px)" href="img/hero-desk-tall-1120.webp" imagesrcset="img/hero-desk-tall-750.webp 750w, img/hero-desk-tall-1120.webp 1120w" imagesizes="135vw" fetchpriority="high">
 
@@ -1061,7 +1063,7 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
       </div>
     </div>
     <div data-reveal style="--d:.1s">
-      <div class="map"><iframe title="Map to Cobalt Cowork, Cobalt Tower, Jora Pull, Lahore" src="https://www.google.com/maps?q=Monetix+Plaza+Jora+Pull+Lahore&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="map"><iframe title="Map to Cobalt Cowork, Cobalt Tower, Jora Pull, Lahore" data-src="https://www.google.com/maps?q=Monetix+Plaza+Jora+Pull+Lahore&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <p class="addr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>Cobalt Tower, Zarar Shaheed Road, Jora Pull, Lahore (near Lahore Cantt). Minutes from Askari 9 and X, Al-Faisal Town and the airport · <a href="https://www.google.com/maps/search/?api=1&amp;query=Monetix+Plaza+Jora+Pull+Lahore" target="_blank" rel="noopener">Get directions</a></span></p>
     </div>
   </div>
@@ -1140,6 +1142,12 @@ document.documentElement.classList.add('js');
     a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`;
     a.target = '_blank'; a.rel = 'noopener';
   });
+
+  // The Google map is heavy, so it loads only when the visitor gets near it
+  const map = document.querySelector('.map iframe');
+  const loadMap = () => { if (!map.src) map.src = map.dataset.src; };
+  if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { loadMap(); o.disconnect(); } }, { rootMargin: '600px' }).observe(map);
+  else loadMap();
 
   // Mobile menu
   const btn = document.getElementById('menu-btn'), drawer = document.getElementById('drawer');
