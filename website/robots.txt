@@ -14,5 +14,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-# Add once the domain is live:
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://cobalt-cowork.pages.dev/sitemap.xml
