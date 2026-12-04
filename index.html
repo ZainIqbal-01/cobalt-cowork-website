@@ -1116,7 +1116,7 @@ document.documentElement.classList.add('js');
 (() => {
   // One place to change the WhatsApp number (Cobalt public line 0303 9866762, confirmed by Zain 3 Dec)
   const WA = '923039866762';
-  const LEADS_URL = '';                                        // Google Sheet web-app URL (see scripts/LEADS.md). Empty = local /api/lead
+  const LEADS_URL = 'https://script.google.com/macros/s/AKfycbyNtno8HtofmMAPTvx8dUbRu2CDi6tl9NvUUIwwtmBHCiYm32f1_Vpm_AhfxNsU8g-v/exec';                                        // Google Sheet web-app URL (see scripts/LEADS.md). Empty = local /api/lead
   const OFFER_ENDS = new Date('2026-12-31T23:59:59+05:00');    // launch price deadline shown in every countdown
   const SEATS_LEFT = null;                                     // set a real number (e.g. 7) to show "Only 7 seats left"; never invent it
   document.querySelectorAll('[data-wa]').forEach(a => {
