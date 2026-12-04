@@ -40,20 +40,13 @@ function setup() {
   [150, 120, 170, 150, 130, 95, 320, 240].forEach((w, i) => sh.setColumnWidth(i + 1, w));
   sh.getRange('G:H').setWrap(true);
 
-  const status = SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).setAllowInvalid(false).build();
-  sh.getRange(2, 2, sh.getMaxRows() - 1, 1).setDataValidation(status);
-  const col = sh.getRange('B2:B');
-  const rule = (txt, bg, fg) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(txt).setBackground(bg).setFontColor(fg).setRanges([col]).build();
-  sh.setConditionalFormatRules([
-    rule('New', '#ED622A', '#FFFFFF'), rule('Contacted', '#FCF1DB', '#12133A'), rule('Tour booked', '#DCE0FF', '#0E12F0'),
-    rule('Visited', '#C9CEFF', '#0E12F0'), rule('Paid', '#1E8E3E', '#FFFFFF'), rule('Not interested', '#E8E8E8', '#777777')
-  ]);
+  styleStatus(sh);
   if (!sh.getFilter()) sh.getRange(1, 1, sh.getMaxRows(), HEAD.length).createFilter();
 
   const sum = book.getSheetByName('Summary') || book.insertSheet('Summary', 1);
   sum.clear();
   const rows = [['Cobalt leads at a glance', ''], ['', ''], ['Leads today', '=COUNTIFS(Leads!A:A,">="&TODAY())'],
-    ['Leads this week', '=COUNTIFS(Leads!A:A,">="&TODAY()-WEEKDAY(TODAY(),3))'], ['All leads', '=COUNTA(Leads!D2:D)'],
+    ['Leads this week', '=COUNTIFS(Leads!A:A,">="&TODAY()-WEEKDAY(TODAY(),3))'], ['All leads', '=MAX(0,COUNTA(Leads!D:D)-1)'],
     ['Not contacted yet', '=COUNTIF(Leads!B:B,"New")'], ['Paid', '=COUNTIF(Leads!B:B,"Paid")'], ['', ''], ['By what they want', '']];
   Object.keys(TYPES).forEach(k => rows.push([TYPES[k], `=COUNTIF(Leads!C:C,"${TYPES[k]}")`]));
   rows.push(['', ''], ['By status', '']);
@@ -67,6 +60,18 @@ function setup() {
   const blank = book.getSheetByName('Sheet1');
   if (blank && blank.getLastRow() === 0 && book.getSheets().length > 2) book.deleteSheet(blank);
   book.setActiveSheet(sh);
+}
+
+/** Status dropdown and colours from row 2 down. Re-applied per lead: a row inserted at the top falls outside the old ranges. */
+function styleStatus(sh) {
+  const status = SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).setAllowInvalid(false).build();
+  sh.getRange(2, 2, sh.getMaxRows() - 1, 1).setDataValidation(status);
+  const col = sh.getRange('B2:B');
+  const rule = (txt, bg, fg) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(txt).setBackground(bg).setFontColor(fg).setRanges([col]).build();
+  sh.setConditionalFormatRules([
+    rule('New', '#ED622A', '#FFFFFF'), rule('Contacted', '#FCF1DB', '#12133A'), rule('Tour booked', '#DCE0FF', '#0E12F0'),
+    rule('Visited', '#C9CEFF', '#0E12F0'), rule('Paid', '#1E8E3E', '#FFFFFF'), rule('Not interested', '#E8E8E8', '#777777')
+  ]);
 }
 
 function doPost(e) {
@@ -91,6 +96,8 @@ function doPost(e) {
     if (!sh) { setup(); sh = book.getSheetByName('Leads'); }
     sh.insertRowAfter(1);                                                   // newest lead on top
     sh.getRange(2, 1, 1, row.length).setValues([row]).setFontWeight('normal').setFontColor('#12133A').setBackground(null);
+    sh.getRange(2, 1).setNumberFormat('dd mmm yyyy, h:mm am/pm');
+    styleStatus(sh);
   } finally {
     lock.releaseLock();
   }
