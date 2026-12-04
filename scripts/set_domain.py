@@ -43,7 +43,6 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"  <url><loc>{base}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
-        f"  <url><loc>{base}llms.txt</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n"
         "</urlset>\n", encoding="utf-8")
 
     r = WEB / "robots.txt"

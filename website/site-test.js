@@ -61,7 +61,7 @@
   const W = document.documentElement.clientWidth;
   // images zoomed inside a clipped frame are fine; anything else poking past the edge is not
   const wide = [...document.querySelectorAll('main *, header *, footer *')].filter(e => e.getBoundingClientRect().right > W + 1 && !e.closest('.ovals-row, .marquee')
-    && !(e.tagName === 'IMG' && getComputedStyle(e.parentElement).overflow !== 'visible'));
+    && !(e.tagName === 'IMG' && getComputedStyle(e.closest('.hero-frame') || e.parentElement).overflow !== 'visible'));
   check(`Nothing wider than the screen at ${W}px`, document.documentElement.scrollWidth <= W && !wide.length, wide.slice(0, 4).map(e => e.className || e.tagName).join(', '));
   const pills = [...document.querySelectorAll('.pill')].filter(p => p.offsetHeight > 40);
   check('Section labels are not stretched', !pills.length, pills.map(p => p.textContent.trim()).join(', '));

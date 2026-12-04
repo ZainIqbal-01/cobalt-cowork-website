@@ -18,6 +18,7 @@
 <meta property="og:image" content="https://cobaltcowork.com/img/og-cobalt-cowork.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cobalt Cowork logo">
 <meta property="og:locale" content="en_PK">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -27,7 +28,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="img/cobalt-coworking-floor-lahore.webp" imagesrcset="img/cobalt-coworking-floor-lahore.webp 896w, img/cobalt-coworking-floor-lahore-1792.webp 1792w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 861px)" href="img/hero-desk-2000.webp" imagesrcset="img/hero-desk-1280.webp 1280w, img/hero-desk-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 860px)" href="img/hero-desk-tall-1120.webp" imagesrcset="img/hero-desk-tall-750.webp 750w, img/hero-desk-tall-1120.webp 1120w" imagesizes="135vw" fetchpriority="high">
 
 <!-- Structured data for Google and AI answer engines. Keep the FAQ answers identical to the visible FAQ (the ?test runner checks this). -->
 <script type="application/ld+json">
@@ -84,6 +86,9 @@
     {
       "@type": "Event",
       "name": "Free 1-hour AI class (online)",
+      "description": "A free one-hour practical class on using AI tools, held online.",
+      "image": "https://cobaltcowork.com/img/og-cobalt-cowork.jpg",
+      "endDate": "2026-12-08T21:00:00+05:00",
       "startDate": "2026-12-08T20:00:00+05:00",
       "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
       "eventStatus": "https://schema.org/EventScheduled",
@@ -95,6 +100,9 @@
     {
       "@type": "Event",
       "name": "Free AI class and open house",
+      "description": "A free in-person AI class with an open house at Cobalt Cowork, Jora Pull.",
+      "image": "https://cobaltcowork.com/img/og-cobalt-cowork.jpg",
+      "endDate": "2026-12-12",
       "startDate": "2026-12-12",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "eventStatus": "https://schema.org/EventScheduled",
@@ -106,6 +114,8 @@
     {
       "@type": "Event",
       "name": "AI Productivity Pro bootcamp (ChatGPT, Claude, Gemini)",
+      "description": "A 3-day hands-on bootcamp on ChatGPT, Claude and Gemini at Cobalt Cowork.",
+      "image": "https://cobaltcowork.com/img/og-cobalt-cowork.jpg",
       "startDate": "2026-12-18",
       "endDate": "2026-12-20",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -305,9 +315,10 @@ p { margin: 0; }
 .hero-media { position: relative; margin-top: clamp(40px, 6vw, 72px); overflow-x: clip; overflow-y: visible; padding-top: 70px; margin-top: calc(clamp(40px, 6vw, 72px) - 70px); }
 /* full-bleed so the photo meets the blue band edge to edge (no cream corners) */
 .hero-frame { position: relative; overflow: hidden; height: clamp(420px, 50vw, 700px); width: 100%; }
-.hero-frame img { width: 100%; height: 124%; object-fit: cover; object-position: 50% 62%; will-change: transform; }
+.hero-frame picture { display: contents; }
+.hero-frame img { width: 100%; height: 124%; object-fit: cover; object-position: 50% 30%; will-change: transform; }
 /* photo melts into the blue section below, like the reference */
-.hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(14,18,240,0) 48%, rgba(14,18,240,.55) 80%, var(--blue) 100%); }
+.hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(14,18,240,0) 55%, rgba(14,18,240,.16) 68%, rgba(14,18,240,.62) 85%, var(--blue) 100%); }
 .sticker { position: absolute; z-index: 3; right: max(20px, calc(50% - 600px)); top: 14px; width: 168px; height: 168px; border-radius: 50%; background: var(--orange); color: var(--ink); display: grid; place-items: center; text-align: center; transform: rotate(-8deg); box-shadow: 0 18px 40px -18px rgba(18,19,58,.45); }
 .sticker svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
 .sticker text { font-family: var(--body); font-size: 10px; text-transform: uppercase; font-weight: 600; fill: var(--ink); }
@@ -599,6 +610,8 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
   .js .hero-kicker { animation-delay: .05s; }
   .js .hero-ctas { animation-delay: .45s; }
   .js .sticker { animation: pop .8s var(--ease) .8s both; }
+  .js .hero-frame img { animation: settle 2.2s var(--ease) both; }
+  @keyframes settle { from { scale: 1.14; } to { scale: 1; } }
   .sticker .ring { animation: spin 22s linear infinite; }
   .js .oval { opacity: 0; transform: translateY(50px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
   .js .oval.in { opacity: 1; transform: none; }
@@ -651,8 +664,8 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
   .t6 { grid-column: span 2; }
   .sticker { width: 132px; height: 132px; top: 30px; right: 14px; }
   .sticker-price strong { font-size: 1.6rem; }
-  .hero-frame { border-radius: 0; height: 120vw; max-height: 620px; }
-  .hero-frame img { object-position: 50% 70%; }
+  .hero-frame { border-radius: 0; height: 108vw; max-height: 600px; }
+  .hero-frame img { object-position: 50% 50%; }
 }
 @media (max-width: 560px) {
   .btn { white-space: normal; text-align: center; line-height: 1.25; }
@@ -732,7 +745,10 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
       <div class="sticker-price"><small>PKR</small><strong>9,999</strong><s>22,000</s></div>
     </div>
     <div class="hero-frame">
-      <img id="hero-img" src="img/cobalt-coworking-floor-lahore.webp" srcset="img/cobalt-coworking-floor-lahore.webp 896w, img/cobalt-coworking-floor-lahore-1792.webp 1792w" sizes="100vw" width="896" height="1200" alt="Members working on laptops along a long shared desk at Cobalt Cowork, Jora Pull, Lahore" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 860px)" srcset="img/hero-desk-tall-750.webp 750w, img/hero-desk-tall-1120.webp 1120w" sizes="135vw" width="1120" height="1116">
+        <img id="hero-img" src="img/hero-desk-2000.webp" srcset="img/hero-desk-1280.webp 1280w, img/hero-desk-2000.webp 2000w" sizes="100vw" width="2000" height="1116" alt="People taking notes at a bright shared desk with a laptop" fetchpriority="high">
+      </picture>
     </div>
   </div>
 </section>
@@ -1138,7 +1154,7 @@ document.documentElement.classList.add('js');
   matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
 
   // Scroll effects: nav shadow, progress bar, hero parallax, mobile seat bar
-  const nav = document.getElementById('nav'), hero = document.getElementById('hero-img'), frame = hero.parentElement;
+  const nav = document.getElementById('nav'), hero = document.getElementById('hero-img'), frame = hero.closest('.hero-frame');
   const bar = document.getElementById('progress'), seatBar = document.getElementById('seat-bar');
   const heroCtas = document.querySelector('.hero-ctas'), finalSec = document.getElementById('visit');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
