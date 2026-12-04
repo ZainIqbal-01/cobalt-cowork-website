@@ -1,6 +1,6 @@
 # Cobalt Cowork website
 
-Co-working space, startup incubator and AI academy at Monetix Plaza, Jora Pull, Lahore.
+Co-working space, startup incubator and AI academy at Cobalt Tower, Jora Pull, Lahore.
 
 ## Run locally
     python scripts/site_server.py
