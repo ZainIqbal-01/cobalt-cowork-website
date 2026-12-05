@@ -684,6 +684,16 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
   .wa-float { width: 52px; height: 52px; }
 }
 </style>
+<!-- Meta Pixel (dataset "Cobalt Cowork Website"). Loads in the background; off on ?test and local previews so tests never count -->
+<script>
+if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1189570846893753');
+  fbq('track', 'PageView');
+  // A tap that goes straight to WhatsApp (buttons that open a form are counted as Lead when sent)
+  addEventListener('click', e => { if (!e.defaultPrevented && e.target.closest?.('a[href*="wa.me"]')) fbq('track', 'Contact'); });
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1092,7 +1102,7 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
         <ul><li>Cobalt Tower, Zarar Shaheed Road</li><li>Jora Pull, Lahore (near Cantt)</li><li><a data-wa="Hi Cobalt!" href="https://wa.me/923039866762">WhatsApp 0303 9866762</a></li></ul>
       </div>
     </div>
-    <div class="legal"><span>© <span id="yr">2026</span> Cobalt Cowork · Lahore, Pakistan</span><a class="to-top" href="#top">Back to top ↑</a></div>
+    <div class="legal"><span>© <span id="yr">2026</span> Cobalt Cowork · Lahore, Pakistan</span><span>We use the Meta Pixel (cookies) to measure our ads.</span><a class="to-top" href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 
@@ -1381,7 +1391,7 @@ try { (() => {
     const ok = bot ? true : await send(data);
     if (!ok && !bot) savePending(readPending().concat(data));
     // ad platforms, if their tags are installed later
-    try { window.fbq?.('track', 'Lead', { content_name: current }); window.gtag?.('event', 'generate_lead', { form: current }); (window.dataLayer = window.dataLayer || []).push({ event: 'lead', form: current }); } catch {}
+    try { if (!data.test && !bot) window.fbq?.('track', 'Lead', { content_name: current }); window.gtag?.('event', 'generate_lead', { form: current }); (window.dataLayer = window.dataLayer || []).push({ event: 'lead', form: current }); } catch {}
     const first = data.name.split(' ')[0];
     const details = cfg.fields.filter(f => !['name', 'phone'].includes(f.name) && data[f.name]).map(f => `${f.label.replace(/\?.*$/, '').replace(' (optional)', '')}: ${data[f.name]}`).join('\n');
     document.getElementById('done-title').textContent = `You're in, ${first}.`;
