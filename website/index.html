@@ -531,6 +531,7 @@ footer { background: var(--ink); color: rgba(252,241,219,.78); padding: 64px 0 c
 
 /* lead form dialog */
 .lead-dlg { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 26px; background: var(--paper); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(18,19,58,.6); overflow: auto; overscroll-behavior: contain; }
+dialog:not([open]) { display: none; }
 .lead-dlg::backdrop { background: rgba(18,19,58,.55); backdrop-filter: blur(4px); }
 .lead-dlg[open] { animation: leadIn .45s var(--ease); }
 @keyframes leadIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
@@ -1131,8 +1132,16 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
 </dialog>
 
 <script>
+// Every visitor must see the page and reach us, on old phones and locked-down browsers too.
+// Animations are an extra: if anything here fails, they are switched off and everything stays visible.
+if (!('IntersectionObserver' in window)) window.IntersectionObserver = class {
+  constructor(cb) { this.cb = cb; }
+  observe(el) { setTimeout(() => this.cb([{ isIntersecting: true, target: el }], this), 0); }
+  unobserve() {}
+  disconnect() {}
+};
 document.documentElement.classList.add('js');
-(() => {
+try { (() => {
   // One place to change the WhatsApp number (Cobalt public line 0303 9866762, confirmed by Zain 3 Dec)
   const WA = '923039866762';
   const LEADS_URL = 'https://script.google.com/macros/s/AKfycbyNtno8HtofmMAPTvx8dUbRu2CDi6tl9NvUUIwwtmBHCiYm32f1_Vpm_AhfxNsU8g-v/exec';                                        // Google Sheet web-app URL (see scripts/LEADS.md). Empty = local /api/lead
@@ -1160,7 +1169,8 @@ document.documentElement.classList.add('js');
   const closeMenu = () => { drawer.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); };
   drawer.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { closeMenu(); btn.focus(); } });
-  matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
+  const wide = matchMedia('(min-width: 1081px)'), onWide = e => { if (e.matches) closeMenu(); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);   // addListener: older iPhones
 
   // Scroll effects: nav shadow, progress bar, hero parallax, mobile seat bar
   const nav = document.getElementById('nav'), hero = document.getElementById('hero-img'), frame = hero.closest('.hero-frame');
@@ -1307,6 +1317,7 @@ document.documentElement.classList.add('js');
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) closeForm(); });
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-form]'); if (!t) return;
+    if (typeof dlg.showModal !== 'function') return;          // no pop-up support: the button stays a plain WhatsApp link
     e.preventDefault(); openForm(t.dataset.form, t);
   });
 
@@ -1338,7 +1349,11 @@ document.documentElement.classList.add('js');
   form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f?.classList.contains('bad')) setErr(e.target, ''); });
 
   const PENDING = 'cobalt_leads_pending';
-  const send = async data => {
+  // Browser storage can be blocked by privacy settings, and a filtered network can leave a request hanging
+  const readPending = () => { try { return JSON.parse(localStorage.getItem(PENDING) || '[]'); } catch { return []; } };
+  const savePending = list => { try { localStorage.setItem(PENDING, JSON.stringify(list)); } catch {} };
+  const send = data => Promise.race([post(data), new Promise(r => setTimeout(() => r(false), 10000))]);
+  const post = async data => {
     try {
       if (LEADS_URL) { await fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) }); return true; }
       const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -1347,9 +1362,9 @@ document.documentElement.classList.add('js');
   };
   // retry anything that failed to send on an earlier visit
   (async () => {
-    const list = JSON.parse(localStorage.getItem(PENDING) || '[]'); if (!list.length) return;
+    const list = readPending(); if (!list.length) return;
     const left = []; for (const d of list) if (!(await send(d))) left.push(d);
-    localStorage.setItem(PENDING, JSON.stringify(left));
+    savePending(left);
   })();
 
   form.addEventListener('submit', async e => {
@@ -1364,7 +1379,7 @@ document.documentElement.classList.add('js');
     submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
     const bot = form.elements.website.value !== '';
     const ok = bot ? true : await send(data);
-    if (!ok && !bot) { const list = JSON.parse(localStorage.getItem(PENDING) || '[]'); list.push(data); localStorage.setItem(PENDING, JSON.stringify(list)); }
+    if (!ok && !bot) savePending(readPending().concat(data));
     // ad platforms, if their tags are installed later
     try { window.fbq?.('track', 'Lead', { content_name: current }); window.gtag?.('event', 'generate_lead', { form: current }); (window.dataLayer = window.dataLayer || []).push({ event: 'lead', form: current }); } catch {}
     const first = data.name.split(' ')[0];
@@ -1494,7 +1509,8 @@ document.documentElement.classList.add('js');
     cv.addEventListener('pointercancel', () => release());
 
     size();
-    new ResizeObserver(() => { const w = W; size(); if (still && w !== W) { draw(); } }).observe(box);
+    const refit = () => { const w = W; size(); if (still && w !== W) { draw(); } };
+    if ('ResizeObserver' in window) new ResizeObserver(refit).observe(box); else addEventListener('resize', refit);
     if (still) {                                                         // reduced motion: show a settled pile, no animation
       box.querySelector('.play-hint').textContent = '';
       const n = target(); for (let i = 0; i < n; i++) bodies.push(make(R0 + rnd() * (W - 2 * R0), H - rnd() * H * .6));
@@ -1509,7 +1525,10 @@ document.documentElement.classList.add('js');
   if (new URLSearchParams(location.search).has('test')) {
     const s = document.createElement('script'); s.src = 'site-test.js'; document.body.appendChild(s);
   }
-})();
+})(); } catch (err) {
+  document.documentElement.classList.remove('js');
+  console.error(err);
+}
 </script>
 </body>
 </html>
