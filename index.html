@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fonts load in the background: a slow font server must never hold up the page -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Michroma&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Michroma&display=swap"></noscript>
 <link rel="preload" as="image" media="(min-width: 861px)" href="img/hero-desk-2000.webp" imagesrcset="img/hero-desk-1280.webp 1280w, img/hero-desk-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" media="(max-width: 860px)" href="img/hero-desk-tall-1120.webp" imagesrcset="img/hero-desk-tall-750.webp 750w, img/hero-desk-tall-1120.webp 1120w" imagesizes="135vw" fetchpriority="high">
 
@@ -40,8 +40,30 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://mellox.ai/#organization",
+      "name": "Mellox AI",
+      "alternateName": ["Mellox", "Mellox Ai"],
+      "url": "https://mellox.ai/",
+      "logo": "https://cobaltcowork.com/img/mellox-mark.svg",
+      "description": "Mellox AI is an AI marketing assistant and AI CMO for brands. It creates on-brand posts, images and articles, publishes them, and helps brands get recommended by ChatGPT and Gemini.",
+      "knowsAbout": ["AI marketing", "Content marketing", "Social media marketing", "Generative engine optimization"],
+      "sameAs": ["https://www.facebook.com/melloxai/"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://cobaltcowork.com/#webpage",
+      "url": "https://cobaltcowork.com/",
+      "name": "Cobalt Cowork: co-working space, incubator and AI courses in Lahore",
+      "isPartOf": { "@id": "https://cobaltcowork.com/#website" },
+      "about": { "@id": "https://cobaltcowork.com/#cobalt" },
+      "mentions": { "@id": "https://mellox.ai/#organization" },
+      "dateModified": "2026-12-07",
+      "inLanguage": "en-PK"
+    },
+    {
       "@type": "WebSite",
-      "creator": { "@type": "Organization", "@id": "https://mellox.ai/#organization", "name": "Mellox AI", "url": "https://mellox.ai/", "description": "AI marketing assistant and AI CMO for brands" },
+      "creator": { "@id": "https://mellox.ai/#organization" },
       "@id": "https://cobaltcowork.com/#website",
       "url": "https://cobaltcowork.com/",
       "name": "Cobalt Cowork",
@@ -500,9 +522,9 @@ footer { background: var(--ink); color: rgba(252,241,219,.78); padding: 64px 0 c
 .socials svg { width: 20px; height: 20px; }
 .partner { max-width: 380px; }
 .partner-logo { display: flex; align-items: center; gap: 14px; }
-.partner-logo img { height: 36px; width: auto; flex: none; }
+.partner-logo img { height: 34px; width: auto; flex: none; }
 .partner-logo span { display: grid; line-height: 1.3; }
-.partner-logo b { color: var(--cream); font-size: 1.15rem; font-weight: 600; }
+.partner-logo b { color: var(--cream); font-family: "Michroma", var(--body); font-size: 1rem; font-weight: 400; letter-spacing: .01em; }
 .partner-logo small { font-size: .82rem; }
 .partner-logo:hover b { color: #CBE960; }
 .partner p { margin: 12px 0 0; font-size: .84rem; }
@@ -1131,8 +1153,8 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       <div class="partner">
         <h4>In collaboration with</h4>
         <a class="partner-logo" href="https://mellox.ai/" target="_blank" rel="noopener">
-          <img src="img/mellox-mark.svg" alt="Mellox AI logo" width="175" height="98" loading="lazy">
-          <span><b>Mellox AI</b><small>AI marketing assistant and AI CMO for brands</small></span>
+          <img src="img/mellox-mark.svg" alt="Mellox AI logo, the AI marketing assistant for brands" width="349" height="180" loading="lazy">
+          <span><b>Mellox Ai</b><small>AI marketing assistant and AI CMO for brands</small></span>
         </a>
         <p>Mellox handles Cobalt's marketing. It creates on-brand posts, images and articles, publishes them, and helps brands get recommended by ChatGPT and Gemini.</p>
       </div>
