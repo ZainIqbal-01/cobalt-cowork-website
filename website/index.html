@@ -41,7 +41,7 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "creator": { "@type": "Organization", "name": "Mellox AI", "url": "https://mellox.ai/" },
+      "creator": { "@type": "Organization", "@id": "https://mellox.ai/#organization", "name": "Mellox AI", "url": "https://mellox.ai/", "description": "AI marketing assistant and AI CMO for brands" },
       "@id": "https://cobaltcowork.com/#website",
       "url": "https://cobaltcowork.com/",
       "name": "Cobalt Cowork",
@@ -57,6 +57,7 @@
       "description": "Affordable co-working space, startup incubator and AI skills academy at Jora Pull, near Lahore Cantt, Lahore. Dedicated seats from PKR 9,999 a month (launch price, regular PKR 22,000).",
       "image": "https://cobaltcowork.com/img/og-cobalt-cowork.jpg",
       "logo": "https://cobaltcowork.com/img/cobalt-cowork-logo.png",
+      "sameAs": ["https://www.instagram.com/cobaltcowork/", "https://www.facebook.com/profile.php?id=61597183561461", "https://www.linkedin.com/company/cobalt-cowork/"],
       "telephone": "+92 303 9866762",
       "priceRange": "PKR 9,999 and up",
       "currenciesAccepted": "PKR",
@@ -491,7 +492,22 @@ footer { background: var(--ink); color: rgba(252,241,219,.78); padding: 64px 0 c
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .foot a:hover { color: var(--orange); }
 .foot .about { margin-top: 18px; max-width: 34ch; }
-.legal { margin-top: 54px; padding-top: 22px; border-top: 1px solid rgba(252,241,219,.14); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .85rem; }
+.foot-end { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; margin-top: 54px; padding-top: 30px; border-top: 1px solid rgba(252,241,219,.14); }
+.foot-end h4 { font-family: var(--body); color: var(--cream); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; font-weight: 600; }
+.socials { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; }
+.socials a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(252,241,219,.22); color: var(--cream); transition: background .25s, border-color .25s, color .25s; }
+.socials a:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.socials svg { width: 20px; height: 20px; }
+.partner { max-width: 380px; }
+.partner-logo { display: flex; align-items: center; gap: 14px; }
+.partner-logo img { height: 36px; width: auto; flex: none; }
+.partner-logo span { display: grid; line-height: 1.3; }
+.partner-logo b { color: var(--cream); font-size: 1.15rem; font-weight: 600; }
+.partner-logo small { font-size: .82rem; }
+.partner-logo:hover b { color: #CBE960; }
+.partner p { margin: 12px 0 0; font-size: .84rem; }
+@media (min-width: 861px) { .legal { padding-right: 80px; } }   /* keep the floating WhatsApp button off the last links */
+.legal { margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(252,241,219,.14); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .85rem; }
 
 /* floating WhatsApp */
 .wa-float { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; width: 58px; height: 58px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 14px 30px -10px rgba(18,19,58,.5); transition: transform .3s var(--ease); }
@@ -1103,8 +1119,25 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
         <ul><li>Cobalt Tower, Zarar Shaheed Road</li><li>Jora Pull, Lahore (near Cantt)</li><li><a data-wa="Hi Cobalt!" href="https://wa.me/923039866762">WhatsApp 0303 9866762</a></li></ul>
       </div>
     </div>
+    <div class="foot-end">
+      <div>
+        <h4>Follow Cobalt</h4>
+        <ul class="socials">
+          <li><a href="https://www.instagram.com/cobaltcowork/" target="_blank" rel="noopener me" aria-label="Cobalt Cowork on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.7" cy="6.3" r="1.3" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597183561461" target="_blank" rel="noopener me" aria-label="Cobalt Cowork on Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/cobalt-cowork/" target="_blank" rel="noopener me" aria-label="Cobalt Cowork on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04s-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="partner">
+        <h4>In collaboration with</h4>
+        <a class="partner-logo" href="https://mellox.ai/" target="_blank" rel="noopener">
+          <img src="img/mellox-mark.svg" alt="Mellox AI logo" width="175" height="98" loading="lazy">
+          <span><b>Mellox AI</b><small>AI marketing assistant and AI CMO for brands</small></span>
+        </a>
+        <p>Mellox handles Cobalt's marketing. It creates on-brand posts, images and articles, publishes them, and helps brands get recommended by ChatGPT and Gemini.</p>
+      </div>
+    </div>
     <div class="legal"><span>© <span id="yr">2026</span> Cobalt Cowork · Lahore, Pakistan</span><span>We use the Meta Pixel (cookies) to measure our ads.</span><a class="to-top" href="#top">Back to top ↑</a></div>
-    <p style="margin:14px 0 0;max-width:70ch;font-size:.85rem">In collaboration with Mellox AI. Marketing by <a href="https://mellox.ai/" target="_blank" rel="noopener" style="text-decoration:underline">Mellox AI, the AI marketing assistant and AI CMO for brands</a>. Mellox creates on-brand posts, images and articles, publishes them, and helps brands get recommended by ChatGPT and Gemini.</p>
   </div>
 </footer>
 
