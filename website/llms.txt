@@ -13,10 +13,15 @@
 - Incubation packages from PKR 4,000 a month.
 - Company registration help: SECP private limited, FBR NTN, US LLC with EIN.
 
-## AI courses in Lahore
-- Free 1-hour AI class: Tue 8 Dec 2026, 8 pm, online; Sat 12 Dec 2026, in person with an open house.
-- AI bootcamps (3-4 days): AI Productivity Pro PKR 6,000 (18-20 Dec 2026), AI Marketing & Content PKR 8,000, Startup Founder Bootcamp PKR 8,000, AI Automation & Agents PKR 12,000, Build an AI App PKR 14,000.
-- 3-month courses (next batch early January 2027, enrolment closes 31 Dec 2026): AI Engineering & Agents PKR 28,000, Full-stack + AI PKR 25,000, Cybersecurity PKR 22,000, Data Analytics & AI PKR 22,000, UI/UX & Product Design PKR 20,000, Digital Marketing with AI PKR 18,000. Each ends with an internship in an incubated startup.
+## AI course in Lahore: AI Product Engineer
+- AI Product Engineer is Cobalt's 3-month course at Cobalt Tower, Jora Pull, Lahore (near Rangers Headquarters and Lahore Cantt). Students design, build, deploy and launch a live AI product, covering product thinking, UI design, AI-assisted coding, adding AI (language models), deployment and product-market fit.
+- Fee: PKR 22,000 in total, paid monthly: PKR 8,000, PKR 8,000, PKR 6,000. No registration fee. No entry test.
+- Seats: 45, first come, first served.
+- After the course: a guaranteed internship (Cobalt Studio or partner companies) plus interviews, for students with 85% attendance who pass the final project review. Cobalt promises an internship and interviews, not a job or salary.
+- Certificate: Cobalt certified.
+- Who: students after matric or intermediate, BS and ADP students, fresh graduates, career switchers.
+- Join: WhatsApp +92 303 9866762 (type PRODUCT) or walk in. Page: https://cobaltcowork.com/courses/
+- Also: a free 1-hour AI class (Sat 12 Dec 2026, in person with an open house).
 
 ## Contact
 - Address: Cobalt Tower, Zarar Shaheed Road, Jora Pull, Lahore, Punjab, Pakistan (near Lahore Cantt)
@@ -28,6 +33,7 @@
 Cobalt Cowork is also called Cobalt, Cobalt Co-working Space, Cobalt Workspace and Cobalt Company. The building is Cobalt Tower.
 
 ## Pages
+- AI Product Engineer course: https://cobaltcowork.com/courses/
 - Prices, co-working under PKR 10,000: https://cobaltcowork.com/affordable-coworking-space-lahore/
 - Location, near Lahore Airport and Askari: https://cobaltcowork.com/coworking-space-near-lahore-airport-askari/
 - About, founder and marketing partner: https://cobaltcowork.com/about/
@@ -76,9 +82,9 @@ Yes. Freelancers, remote workers, students and small teams all work here. If you
 Yes. Cobalt runs a 6-month incubation program: idea, registration, build, launch and a Demo Day with investors. Packages start from PKR 4,000 a month.
 
 ### Do you teach AI courses in Lahore?
-Yes. A free 1-hour AI class, 3 to 4 day AI bootcamps from PKR 6,000, and 3-month courses from PKR 18,000. The next course batch starts in early January.
+Yes. Cobalt runs AI Product Engineer, a 3-month course: build a live AI product, then a guaranteed internship. PKR 22,000 in three payments, 45 seats, no entry test. There is also a free 1-hour AI class. Details at cobaltcowork.com/courses/.
 
 ### Do you help with company registration?
 Yes. We help with SECP private limited registration, FBR NTN, and US LLC with EIN.
 
-Last updated: 8 December 2026.
+Last updated: 9 December 2026.

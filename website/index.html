@@ -166,25 +166,7 @@
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PKR" }
     },
-    {
-      "@type": "Event",
-      "name": "AI Productivity Pro bootcamp (ChatGPT, Claude, Gemini)",
-      "description": "A 3-day hands-on bootcamp on ChatGPT, Claude and Gemini at Cobalt Cowork.",
-      "image": "https://cobaltcowork.com/img/og-cobalt-cowork.jpg",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-20",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "location": { "@type": "Place", "name": "Cobalt Cowork", "address": "Cobalt Tower, Zarar Shaheed Road, Jora Pull, Lahore" },
-      "organizer": { "@id": "https://cobaltcowork.com/#cobalt" },
-      "offers": { "@type": "Offer", "price": "6000", "priceCurrency": "PKR" }
-    },
-    { "@type": "Course", "name": "AI Engineering & Agents", "description": "3-month course: build AI apps and agents. Ends with an internship in an incubated startup.", "provider": { "@id": "https://cobaltcowork.com/#cobalt" }, "offers": { "@type": "Offer", "price": "28000", "priceCurrency": "PKR", "category": "Paid" } },
-    { "@type": "Course", "name": "Full-stack + AI", "description": "3-month course: web and mobile apps with AI.", "provider": { "@id": "https://cobaltcowork.com/#cobalt" }, "offers": { "@type": "Offer", "price": "25000", "priceCurrency": "PKR", "category": "Paid" } },
-    { "@type": "Course", "name": "Cybersecurity", "description": "3-month course: networks and security.", "provider": { "@id": "https://cobaltcowork.com/#cobalt" }, "offers": { "@type": "Offer", "price": "22000", "priceCurrency": "PKR", "category": "Paid" } },
-    { "@type": "Course", "name": "Data Analytics & AI", "description": "3-month course: Python, Power BI and dashboards.", "provider": { "@id": "https://cobaltcowork.com/#cobalt" }, "offers": { "@type": "Offer", "price": "22000", "priceCurrency": "PKR", "category": "Paid" } },
-    { "@type": "Course", "name": "UI/UX & Product Design", "description": "3-month course: Figma and product thinking.", "provider": { "@id": "https://cobaltcowork.com/#cobalt" }, "offers": { "@type": "Offer", "price": "20000", "priceCurrency": "PKR", "category": "Paid" } },
-    { "@type": "Course", "name": "Digital Marketing with AI", "description": "3-month course: ads, content and growth with AI.", "provider": { "@id": "https://cobaltcowork.com/#cobalt" }, "offers": { "@type": "Offer", "price": "18000", "priceCurrency": "PKR", "category": "Paid" } },
+    { "@type": "Course", "name": "AI Product Engineer", "description": "3-month course in Lahore: design, build, deploy and launch a live AI product, then a guaranteed internship after the course. PKR 22,000 in three payments (8,000, 8,000, 6,000), 45 seats, no entry test.", "url": "https://cobaltcowork.com/courses/", "provider": { "@id": "https://cobaltcowork.com/#cobalt" }, "timeRequired": "P3M", "offers": { "@type": "Offer", "price": "22000", "priceCurrency": "PKR", "category": "Paid", "availability": "https://schema.org/LimitedAvailability" } },
     {
       "@type": "FAQPage",
       "mainEntity": [
@@ -250,7 +232,7 @@
                 "name": "Do you teach AI courses in Lahore?",
                 "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. A free 1-hour AI class, 3 to 4 day AI bootcamps from PKR 6,000, and 3-month courses from PKR 18,000. The next course batch starts in early January."
+                        "text": "Yes. Cobalt runs AI Product Engineer, a 3-month course: build a live AI product, then a guaranteed internship. PKR 22,000 in three payments, 45 seats, no entry test. There is also a free 1-hour AI class. Details at cobaltcowork.com/courses/."
                 }
         },
         {
@@ -753,9 +735,11 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
   .wa-float { display: none; }
   .seat-bar { display: flex; position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 45; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 999px; background: var(--ink); color: var(--cream); box-shadow: 0 16px 36px -14px rgba(18,19,58,.6); transform: translateY(140%); transition: transform .45s var(--ease); }
   .seat-bar.show { transform: none; }
-  .seat-bar .p { flex: 1; line-height: 1.15; font-size: .78rem; opacity: .85; }
-  .seat-bar .p b { display: block; font-family: var(--display); font-size: 1.15rem; font-weight: 600; opacity: 1; color: #fff; }
-  .seat-bar .btn { min-height: 44px; padding: 0 18px; font-size: .9rem; }
+  .seat-bar .p { flex: 1 1 auto; min-width: 0; line-height: 1.2; font-size: .74rem; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seat-bar .p b { display: block; font-family: var(--display); font-size: 1.05rem; font-weight: 600; opacity: 1; color: #fff; }
+  .seat-bar .btn { min-height: 44px; padding: 0 16px; font-size: .88rem; flex-shrink: 0; white-space: nowrap; }
+  .seat-bar { padding-left: 16px; }
+  @media (max-width: 360px) { .seat-bar .wa-round { display: none; } }
   .seat-bar .wa-round { flex-shrink: 0; }
   footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
   .seat, .incu-top, .split, .faq, .final-grid, .free-class { grid-template-columns: 1fr; }
@@ -786,6 +770,18 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
   .faq-list summary { font-size: 1.15rem; }
   .wa-float { width: 52px; height: 52px; }
 }
+
+/* flagship course card */
+.flagship { margin-top: 28px; background: var(--blue); color: #fff; border-radius: var(--r); padding: clamp(26px, 4vw, 44px); position: relative; overflow: hidden; }
+.flagship:before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 90% 0%, rgba(237,98,42,.55), transparent 45%); }
+.flagship > div { position: relative; max-width: 640px; display: grid; gap: 14px; }
+.flagship h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.flagship .pill { color: #fff; justify-self: start; }
+.flagship .sub { color: rgba(255,255,255,.9); }
+.flagship .ticks2 { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.flagship .fee { font-weight: 700; font-size: 1.15rem; }
+.flagship .fee small { font-weight: 500; opacity: .8; }
+.flagship .btn-line { color: #fff; }
 </style>
 <!-- Meta Pixel (dataset "Cobalt Cowork Website"). Loads in the background; off on ?test and local previews so tests never count -->
 <script>
@@ -812,7 +808,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       <ul class="nav-links">
         <li><a href="#coworking">Co-working</a></li>
         <li><a href="#incubation">Incubation</a></li>
-        <li><a href="#courses">Courses</a></li>
+        <li><a href="courses/">Course</a></li>
         <li><a href="#space">The space</a></li>
         <li><a href="#guides">Guides</a></li>
       </ul>
@@ -832,7 +828,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
     <ul>
       <li><a href="#coworking">Co-working</a></li>
       <li><a href="#incubation">Incubation</a></li>
-      <li><a href="#courses">Courses</a></li>
+      <li><a href="courses/">Course</a></li>
       <li><a href="#space">The space</a></li>
       <li><a href="#guides">Guides</a></li>
     </ul>
@@ -899,8 +895,8 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
     <div class="facts">
       <div class="fact" data-reveal><strong><small>PKR</small>9,999</strong><span>Dedicated seat, launch offer</span></div>
       <div class="fact" data-reveal style="--d:.08s"><strong>6 months</strong><span>Incubation, idea to Demo Day</span></div>
-      <div class="fact" data-reveal style="--d:.16s"><strong>5</strong><span>Hands-on AI bootcamps</span></div>
-      <div class="fact" data-reveal style="--d:.24s"><strong>6</strong><span>Three-month skill courses</span></div>
+      <div class="fact" data-reveal style="--d:.16s"><strong>45</strong><span>Seats in the AI Product Engineer course</span></div>
+      <div class="fact" data-reveal style="--d:.24s"><strong>3 months</strong><span>To a live AI product and an internship</span></div>
     </div>
   </div>
 </div>
@@ -910,7 +906,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
   <div class="wrap seat">
     <div class="seat-photo" data-reveal="img">
       <!-- PLACEHOLDER photo: replace with our own shoot of a Cobalt desk before launch -->
-      <img src="img/founders-working-together.webp" width="1000" height="931" loading="lazy" alt="Member focused on work at a dedicated co-working desk">
+      <img src="img/dedicated-seat-placeholder.webp" width="1100" height="1238" loading="lazy" alt="Member focused on work at a dedicated co-working desk">
     </div>
     <div>
       <div class="sec-head">
@@ -974,8 +970,8 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Co-working</span><span>Incubation</span><span>AI bootcamps</span><span>3-month courses</span><span>Company registration</span><span>Founder events</span><span>Mentorship</span>
-    <span>Co-working</span><span>Incubation</span><span>AI bootcamps</span><span>3-month courses</span><span>Company registration</span><span>Founder events</span><span>Mentorship</span>
+    <span>Co-working</span><span>Incubation</span><span>AI Product Engineer course</span><span>Guaranteed internship</span><span>Company registration</span><span>Founder events</span><span>Mentorship</span>
+    <span>Co-working</span><span>Incubation</span><span>AI Product Engineer course</span><span>Guaranteed internship</span><span>Company registration</span><span>Founder events</span><span>Mentorship</span>
   </div>
 </div>
 
@@ -1049,7 +1045,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
     <div class="sec-head">
       <span class="pill" data-reveal>Academy</span>
       <h2 id="courses-title" data-reveal style="--d:.08s">Learn the skills. Then use them <em>here.</em></h2>
-      <p class="lead" data-reveal style="--d:.16s">Short AI bootcamps and 3-month courses taught on the same floor where startups get built.</p>
+      <p class="lead" data-reveal style="--d:.16s">One focused course, taught on the same floor where startups get built.</p>
     </div>
 
     <div class="free-class" data-reveal>
@@ -1063,31 +1059,14 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       <div class="img" data-reveal="img"><img src="img/founders-working-together.webp" width="1000" height="931" loading="lazy" alt="Two people learning together on a laptop"></div>
     </div>
 
-    <div class="split">
-      <div data-reveal>
-        <h3>AI bootcamps</h3>
-        <p class="sub">3 to 4 days, hands-on. Next up: AI Productivity Pro, 18–20 Dec.</p>
-        <ul class="rows">
-          <li><b>AI Productivity Pro</b><span class="pkr">PKR 6,000</span><span class="meta">3 days · ChatGPT, Claude, Gemini · for everyone</span></li>
-          <li><b>AI Marketing &amp; Content</b><span class="pkr">PKR 8,000</span><span class="meta">3 days · AI ads, AI video, Canva AI · for freelancers</span></li>
-          <li><b>Startup Founder Bootcamp</b><span class="pkr">PKR 8,000</span><span class="meta">3 days · for founders</span></li>
-          <li><b>AI Automation &amp; Agents</b><span class="pkr">PKR 12,000</span><span class="meta">4 days · n8n, Make, WhatsApp bots · for businesses</span></li>
-          <li><b>Build an AI App <span class="tag">Top pick</span></b><span class="pkr">PKR 14,000</span><span class="meta">4 days · no-code, vibe coding, launch</span></li>
-        </ul>
-        <div class="course-ctas"><a class="btn btn-blue" data-form="bootcamp" data-wa="Hi Cobalt, I'd like to reserve a bootcamp seat." href="https://wa.me/923039866762">Reserve a bootcamp seat</a></div>
-      </div>
-      <div data-reveal style="--d:.1s">
-        <h3>3-month courses</h3>
-        <p class="sub">Next batch starts early January. Enrolment closes 31 Dec. Each course ends with an internship in an incubated startup.</p>
-        <ul class="rows">
-          <li><b>AI Engineering &amp; Agents</b><span class="pkr">PKR 28,000</span><span class="meta">Build AI apps and agents</span></li>
-          <li><b>Full-stack + AI</b><span class="pkr">PKR 25,000</span><span class="meta">Web and mobile apps</span></li>
-          <li><b>Cybersecurity</b><span class="pkr">PKR 22,000</span><span class="meta">Networks and security</span></li>
-          <li><b>Data Analytics &amp; AI</b><span class="pkr">PKR 22,000</span><span class="meta">Python, Power BI, dashboards</span></li>
-          <li><b>UI/UX &amp; Product Design</b><span class="pkr">PKR 20,000</span><span class="meta">Figma, product thinking</span></li>
-          <li><b>Digital Marketing with AI</b><span class="pkr">PKR 18,000</span><span class="meta">Ads, content, growth</span></li>
-        </ul>
-        <div class="course-ctas"><a class="btn btn-line" data-form="course" data-wa="Hi Cobalt, I'd like to enrol in a 3-month course." href="https://wa.me/923039866762">Enrol for January</a></div>
+    <div class="flagship" data-reveal>
+      <div>
+        <span class="pill">New · 45 seats</span>
+        <h3>AI Product Engineer</h3>
+        <p class="sub">Build a live AI product in 3 months, then step into a <b>guaranteed internship</b> after the course, plus interviews. No entry test, no registration fee.</p>
+        <ul class="ticks2"><li>Design, build, deploy and launch your own AI product</li><li>Real client projects and weekly mentor reviews</li><li>Cobalt certified</li></ul>
+        <p class="fee">PKR 8,000 + 8,000 + 6,000 <small>(PKR 22,000 in total)</small></p>
+        <div class="course-ctas"><a class="btn btn-orange" data-form="course" data-wa="Hi Cobalt, I want a seat in AI Product Engineer. PRODUCT" href="https://wa.me/923039866762">Reserve my seat</a><a class="btn btn-line" href="courses/" style="color:#fff">See the full course</a></div>
       </div>
     </div>
   </div>
@@ -1151,7 +1130,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       <details name="faq"><summary>Can I see the space before I pay?</summary><p>Yes. Book a free tour and come see the floor first. No payment is needed to visit.</p></details>
       <details name="faq"><summary>I don't have a startup yet. Can I still join?</summary><p>Yes. Freelancers, remote workers, students and small teams all work here. If you get an idea later, the incubation program is right here.</p></details>
       <details name="faq"><summary>Do you offer startup incubation in Lahore?</summary><p>Yes. Cobalt runs a 6-month incubation program: idea, registration, build, launch and a Demo Day with investors. Packages start from PKR 4,000 a month.</p></details>
-      <details name="faq"><summary>Do you teach AI courses in Lahore?</summary><p>Yes. A free 1-hour AI class, 3 to 4 day AI bootcamps from PKR 6,000, and 3-month courses from PKR 18,000. The next course batch starts in early January.</p></details>
+      <details name="faq"><summary>Do you teach AI courses in Lahore?</summary><p>Yes. Cobalt runs AI Product Engineer, a 3-month course: build a live AI product, then a guaranteed internship. PKR 22,000 in three payments, 45 seats, no entry test. There is also a free 1-hour AI class. Details at cobaltcowork.com/courses/.</p></details>
       <details name="faq"><summary>Do you help with company registration?</summary><p>Yes. We help with SECP private limited registration, FBR NTN, and US LLC with EIN.</p></details>
     </div>
   </div>
@@ -1218,7 +1197,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       </div>
       <div>
         <h4>Learn</h4>
-        <ul><li><a href="#courses">Free AI class</a></li><li><a href="#courses">AI bootcamps</a></li><li><a href="#courses">3-month courses</a></li><li><a href="#guides">Guides</a></li></ul>
+        <ul><li><a href="courses/">AI Product Engineer</a></li><li><a href="#courses">Free AI class</a></li><li><a href="#guides">Guides</a></li></ul>
       </div>
       <div>
         <h4>Visit</h4>
@@ -1243,7 +1222,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
         <p>Mellox handles Cobalt's marketing. It creates on-brand posts, images and articles, publishes them, and helps brands get recommended by ChatGPT and Gemini.</p>
       </div>
     </div>
-    <nav class="foot-pages" aria-label="More pages"><a href="affordable-coworking-space-lahore/">Co-working prices in Lahore</a><a href="coworking-space-near-lahore-airport-askari/">Co-working near the airport and Askari</a><a href="about/">About Cobalt</a><a href="mellox-ai/">Mellox AI story</a></nav>
+    <nav class="foot-pages" aria-label="More pages"><a href="affordable-coworking-space-lahore/">Co-working prices in Lahore</a><a href="coworking-space-near-lahore-airport-askari/">Co-working near the airport and Askari</a><a href="courses/">AI Product Engineer course</a><a href="about/">About Cobalt</a><a href="mellox-ai/">Mellox AI story</a></nav>
     <div class="legal"><span>© <span id="yr">2026</span> Cobalt Cowork · Lahore, Pakistan</span><span>We use the Meta Pixel (cookies) to measure our ads.</span><a class="to-top" href="#top">Back to top ↑</a></div>
   </div>
 </footer>
@@ -1423,12 +1402,9 @@ try { (() => {
     registration: { kicker: 'Company registration', title: 'Get help registering your company', sub: 'SECP, FBR NTN or a US LLC. Tell us what you need.', submit: 'Ask about registration',
       fields: [NAME, PHONE, { name: 'service', label: 'What do you need?', type: 'select', options: ['SECP private limited', 'FBR NTN', 'US LLC with EIN', 'Not sure yet'], req: true, full: true }, { name: 'note', label: 'Anything else? (optional)', type: 'textarea', full: true }],
       done: "We'll WhatsApp you with the next steps." },
-    bootcamp: { kicker: 'AI bootcamps', title: 'Reserve a bootcamp seat', sub: '3 to 4 days, hands-on. Small batches.', submit: 'Reserve my seat',
-      fields: [NAME, PHONE, { name: 'program', label: 'Bootcamp', type: 'select', options: ['AI Productivity Pro · 18–20 Dec · PKR 6,000', 'AI Marketing & Content · PKR 8,000', 'Startup Founder Bootcamp · PKR 8,000', 'AI Automation & Agents · PKR 12,000', 'Build an AI App · PKR 14,000'], req: true, full: true }],
-      done: "We'll WhatsApp you the dates and how to confirm your seat." },
-    course: { kicker: '3-month courses', title: 'Enrol for the January batch', sub: 'Enrolment closes 31 December. Each course ends with an internship in an incubated startup.', submit: 'Enrol me',
-      fields: [NAME, PHONE, { name: 'program', label: 'Course', type: 'select', options: ['AI Engineering & Agents · PKR 28,000', 'Full-stack + AI · PKR 25,000', 'Cybersecurity · PKR 22,000', 'Data Analytics & AI · PKR 22,000', 'UI/UX & Product Design · PKR 20,000', 'Digital Marketing with AI · PKR 18,000'], req: true, full: true }],
-      done: "We'll WhatsApp you the batch date and how to confirm." },
+    course: { kicker: 'AI Product Engineer', title: 'Reserve my seat', sub: '3 months. PKR 8,000 + 8,000 + 6,000. 45 seats, no entry test.', submit: 'Reserve my seat',
+      fields: [NAME, PHONE, { name: 'program', label: 'Course', type: 'select', options: ['AI Product Engineer · PKR 22,000'], req: true, full: true }],
+      done: "We'll WhatsApp you today to confirm your seat." },
   };
 
   window.__forms = FORMS;
