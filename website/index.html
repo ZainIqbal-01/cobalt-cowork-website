@@ -476,9 +476,10 @@ p { margin: 0; }
 /* guides */
 .guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; align-items: start; }
 .guide { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.guide summary { list-style: none; cursor: pointer; padding: 28px; display: grid; gap: 12px; }
+.guide summary { list-style: none; cursor: pointer; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .guide summary::-webkit-details-marker { display: none; }
-.guide .no { font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--blue); letter-spacing: -.04em; }
+.guide .no { display: block; font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--blue); letter-spacing: -.04em; }
+.guide h3 { margin: 0; }
 .guide .read { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--orange); display: inline-flex; gap: 8px; align-items: center; }
 .guide .read::after { content: "+"; font-size: 1.1rem; transition: transform .3s; }
 .guide[open] .read::after { transform: rotate(45deg); }
