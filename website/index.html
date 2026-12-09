@@ -478,8 +478,9 @@ p { margin: 0; }
 .guide { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .guide summary { list-style: none; cursor: pointer; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .guide summary::-webkit-details-marker { display: none; }
-.guide .no { display: block; font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--blue); letter-spacing: -.04em; }
+.guide .gno { display: block; font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--blue); letter-spacing: -.04em; }
 .guide h3 { margin: 0; }
+.guide summary { gap: 14px; }
 .guide .read { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--orange); display: inline-flex; gap: 8px; align-items: center; }
 .guide .read::after { content: "+"; font-size: 1.1rem; transition: transform .3s; }
 .guide[open] .read::after { transform: rotate(45deg); }
@@ -673,6 +674,7 @@ dialog:not([open]) { display: none; }
 .fact span { color: var(--ink-soft); font-size: .95rem; }
 
 .guide h3 { min-height: 2.4em; }
+@media (max-width: 900px) { .guide h3 { min-height: 0; } }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
 /* smooth open/close for guides and FAQ where the browser supports it */
@@ -1082,7 +1084,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
     </div>
     <div class="guides">
       <details class="guide" data-reveal>
-        <summary><span class="no">01</span><h3>Choosing a co-working space in Lahore: 5 things to check</h3><span class="read">Read</span></summary>
+        <summary><span class="gno">01</span><h3>Choosing a co-working space in Lahore: 5 things to check</h3><span class="read">Read</span></summary>
         <ol>
           <li><b>Travel time.</b> A cheap desk 45 minutes away costs you hours every week.</li>
           <li><b>Internet on a call.</b> Ask to join a video call from the floor during your tour.</li>
@@ -1092,7 +1094,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
         </ol>
       </details>
       <details class="guide" data-reveal style="--d:.08s">
-        <summary><span class="no">02</span><h3>Registering a company in Pakistan: the short version</h3><span class="read">Read</span></summary>
+        <summary><span class="gno">02</span><h3>Registering a company in Pakistan: the short version</h3><span class="read">Read</span></summary>
         <ol>
           <li><b>Pick 2–3 names</b> that aren't already taken.</li>
           <li><b>Reserve the name</b> on SECP's eServices portal.</li>
@@ -1102,7 +1104,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
         </ol>
       </details>
       <details class="guide" data-reveal style="--d:.16s">
-        <summary><span class="no">03</span><h3>Your first week at Cobalt</h3><span class="read">Read</span></summary>
+        <summary><span class="gno">03</span><h3>Your first week at Cobalt</h3><span class="read">Read</span></summary>
         <ol>
           <li><b>Day 1:</b> get your seat and Wi-Fi, and meet the people around you.</li>
           <li><b>Day 2:</b> tell us what you're working on, so we know who to introduce you to.</li>
