@@ -5,7 +5,7 @@
 Facts live here once. When the launch price ends (4 Jan 2026) edit LAUNCH_* and run again.
 Distances are straight-line from the map pin, measured 7 Dec 2026.
 """
-import html, json, re
+import html, json, re, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -313,6 +313,15 @@ def schema(page):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
 
 
+# WhatsApp text per page, ending in a product code so leads can be sorted in WhatsApp (Zain, 10 Dec)
+WA_TEXT = {'affordable-coworking-space-lahore': "Hi Cobalt, I'm interested in a co-working seat. COWORK", 'coworking-space-near-lahore-airport-askari': "Hi Cobalt, I'm interested in a co-working seat near the airport. COWORK", 'about': 'Hi Cobalt, I have a question. WEBSITE', 'mellox-ai': 'Hi Cobalt, I read the Mellox AI story on your website. WEBSITE'}
+
+
+def wa_link(page):
+    t = WA_TEXT.get(page["slug"], "Hi Cobalt, I have a question. WEBSITE")
+    return "https://wa.me/923039866762?text=" + urllib.parse.quote(t, safe="")
+
+
 def render(page):
     e = html.escape
     url = BASE + page["slug"] + "/"
@@ -361,13 +370,13 @@ def render(page):
   <div class="row">
     <a class="btn orange" href="../?book=seat">Claim your seat</a>
     <a class="btn line" href="../?book=tour">Book a free tour</a>
-    <a class="btn line" href="https://wa.me/923039866762?text=Hi%20Cobalt%2C%20I%20have%20a%20question.">WhatsApp 0303 9866762</a>
+    <a class="btn line" href="{wa_link(page)}">WhatsApp 0303 9866762</a>
   </div>
 </div>
 </main>
 <footer><div class="wrap">
   <p><b>Cobalt Cowork</b> · {ADDRESS}</p>
-  <p><a href="https://wa.me/923039866762">WhatsApp 0303 9866762</a> · <a href="tel:+923054702171">Call 0305 4702171</a></p>
+  <p><a href="{wa_link(page)}">WhatsApp 0303 9866762</a> · <a href="tel:+923054702171">Call 0305 4702171</a></p>
   <p><a href="{DIRECTIONS}" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.instagram.com/cobaltcowork/" rel="noopener me">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61597183561461" rel="noopener me">Facebook</a> · <a href="https://www.linkedin.com/company/cobalt-cowork/" rel="noopener me">LinkedIn</a></p>
   <p>In collaboration with <a href="https://mellox.ai/" target="_blank" rel="noopener">Mellox AI, the AI marketing assistant for brands</a>.</p>
   <p>We use the Meta Pixel (cookies) to measure our ads.</p>
@@ -378,7 +387,7 @@ def render(page):
 
 
 def sitemap():
-    urls = [(BASE, "1.0")] + [(BASE + p["slug"] + "/", "0.8") for p in PAGES]
+    urls = [(BASE, "1.0"), (BASE + "courses/", "0.9"), (BASE + "trading-course/", "0.9")] + [(BASE + p["slug"] + "/", "0.8") for p in PAGES]
     rows = "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
 

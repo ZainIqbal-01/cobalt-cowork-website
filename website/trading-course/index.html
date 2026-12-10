@@ -662,9 +662,9 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
   // WhatsApp links
   const MSG = {
     join: 'Hi Cobalt, I want to join the 7-Day Trading Power Course (winter offer PKR 9,999). Please tell me the batch dates and how to confirm my seat. TRADE',
-    visit: 'Hi Cobalt, I want to visit Cobalt Tower to ask about the 7-Day Trading Power Course. When can I come?',
-    fees: 'Hi Cobalt, I have a question about the 7-Day Trading Power Course fee (PKR 9,999 winter offer).',
-    question: 'Hi Cobalt, I have a question about the 7-Day Trading Power Course.'
+    visit: 'Hi Cobalt, I want to visit Cobalt Tower to ask about the 7-Day Trading Power Course. When can I come? TRADE',
+    fees: 'Hi Cobalt, I have a question about the 7-Day Trading Power Course fee (PKR 9,999 winter offer). TRADE',
+    question: 'Hi Cobalt, I have a question about the 7-Day Trading Power Course. TRADE'
   };
   $$('[data-wa]').forEach(a => { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(MSG[a.dataset.wa] || MSG.question)}`; a.target = '_blank'; a.rel = 'noopener'; });
 
@@ -732,7 +732,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
     if (!r.value) { setErr(r, 'Please choose one.'); ok = false; } else setErr(r, '');
     if (!ok) return;
     const q = new URLSearchParams(location.search);
-    const data = { type: 'course', submitted_at: new Date().toISOString(), page: location.pathname, name: n.value.trim(), phone: normPhone(p.value), role: r.value, program: PROGRAM,
+    const data = { type: 'course', submitted_at: new Date().toISOString(), page: location.pathname, name: n.value.trim(), phone: normPhone(p.value), role: r.value, program: PROGRAM, course: 'trading',
       utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', referrer: document.referrer || '' };
     if (q.has('test')) data.test = '1';
     const bot = form.elements.website.value !== '';

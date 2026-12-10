@@ -566,10 +566,10 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
   // WhatsApp links
   const MSG = {
     join: 'Hi Cobalt, I want to join the AI Product Engineer course (3 months, PKR 22,000 in 3 payments). Please tell me how to confirm my seat. PRODUCT',
-    visit: 'Hi Cobalt, I want to visit Cobalt Tower to learn about the AI Product Engineer course. When can I come?',
-    fees: 'Hi Cobalt, I have a question about the AI Product Engineer course fees (8,000 + 8,000 + 6,000).',
-    internship: 'Hi Cobalt, I want to know how the guaranteed internship after the AI Product Engineer course works.',
-    question: 'Hi Cobalt, I have a question about the AI Product Engineer course.'
+    visit: 'Hi Cobalt, I want to visit Cobalt Tower to learn about the AI Product Engineer course. When can I come? PRODUCT',
+    fees: 'Hi Cobalt, I have a question about the AI Product Engineer course fees (8,000 + 8,000 + 6,000). PRODUCT',
+    internship: 'Hi Cobalt, I want to know how the guaranteed internship after the AI Product Engineer course works. PRODUCT',
+    question: 'Hi Cobalt, I have a question about the AI Product Engineer course. PRODUCT'
   };
   $$('[data-wa]').forEach(a => { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(MSG[a.dataset.wa] || MSG.question)}`; a.target = '_blank'; a.rel = 'noopener'; });
 
@@ -631,7 +631,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
     if (!r.value) { setErr(r, 'Please choose one.'); ok = false; } else setErr(r, '');
     if (!ok) return;
     const q = new URLSearchParams(location.search);
-    const data = { type: 'course', submitted_at: new Date().toISOString(), page: location.pathname, name: n.value.trim(), phone: normPhone(p.value), role: r.value, program: PROGRAM,
+    const data = { type: 'course', submitted_at: new Date().toISOString(), page: location.pathname, name: n.value.trim(), phone: normPhone(p.value), role: r.value, program: PROGRAM, course: 'ai',
       utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', referrer: document.referrer || '' };
     if (q.has('test')) data.test = '1';
     const bot = form.elements.website.value !== '';

@@ -1,4 +1,21 @@
-# Where website leads go
+# Where website leads go (updated 10 Dec 2026)
+
+## Two sheets, one per kind of lead
+| What the visitor wants | Sheet | Tab | Email subject |
+|---|---|---|---|
+| Co-working seat or tour | **Cobalt Leads** | Leads (column Product = Co-working) | New Co-working lead: ... |
+| Incubation, packages, company registration | **Cobalt Leads** | Leads (Product = Incubation) | New Incubation lead: ... |
+| Free AI class | **Cobalt Leads** | Leads (Product = Free AI class) | New Free AI class lead: ... |
+| AI Product Engineer (home card or /courses/) | **Cobalt Course Leads** | AI Product Engineer (45-seat counter, month 1/2/3 ticks) | New AI course lead: ... |
+| 7-Day Trading Power Course (home card or /trading-course/) | **Cobalt Course Leads** | Trading course (fee 9,999 tick) | New trading course lead: ... |
+
+Each sheet has a Summary tab (leads today/this week, not contacted, by product, money received for courses). Emails go to the Google account that owns the sheets.
+
+## WhatsApp codes
+Every WhatsApp message from the site ends with one code word, so you can tell at a glance (and search in WhatsApp) what the person wants:
+**COWORK** seat or tour · **PRODUCT** AI Product Engineer · **TRADE** trading course · **INCUBATION** incubation or packages · **REGISTRATION** company registration · **CLASS** free AI class · **WEBSITE** general question (header, footer, about, Mellox page, 404).
+After a form, the WhatsApp message also carries the person's answers.
+
 
 Every button on the site (Claim my seat, Book a free tour, Save my seat, Apply for incubation, Get the packages, registration, bootcamp, course) opens one short form. On submit:
 1. The lead is saved (Google Sheet when live, `data/leads.csv` on this computer).
@@ -28,4 +45,4 @@ If you change the script later: Deploy > Manage deployments > edit > Version: Ne
 If saving fails, the lead stays in the visitor's browser and is retried on their next visit, and they still land on WhatsApp, so no lead is lost.
 
 ## Daily routine
-Filter Status = New. WhatsApp each one the same day with the Chat link, then set the Status.
+Filter Status = New. WhatsApp each one the same day with the Chat link, then set the Status. Put tours and closes into `python scripts/cobalt.py add ...`.
