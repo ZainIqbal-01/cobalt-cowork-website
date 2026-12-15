@@ -264,7 +264,24 @@ footer a{color:var(--cream)}
 footer p{margin:6px 0}
 """
 
-PIXEL = """<script>
+PIXEL = """<!-- Google Analytics 4 (G-NG31X2C74T). Loads in the background; off on ?test and local previews so tests never count -->
+<script>
+if (!/[?&]test\\b/.test(location.search) && !/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-NG31X2C74T'; document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-NG31X2C74T');
+  // Taps that leave the site to contact us (buttons that open a form are counted as generate_lead when sent)
+  addEventListener('click', e => {
+    const a = !e.defaultPrevented && e.target.closest?.('a[href*="wa.me"], a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    const href = a.getAttribute('href'), name = /wa\\.me/.test(href) ? 'whatsapp_click' : /^tel:/.test(href) ? 'phone_click' : 'email_click';
+    gtag('event', name, { link_url: href.split('?')[0], link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 100) });
+  });
+}
+</script>
+<script>
 if (!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1189570846893753');
@@ -379,7 +396,7 @@ def render(page):
   <p><a href="{wa_link(page)}">WhatsApp 0303 9866762</a> · <a href="tel:+923054702171">Call 0305 4702171</a></p>
   <p><a href="{DIRECTIONS}" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.instagram.com/cobaltcowork/" rel="noopener me">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61597183561461" rel="noopener me">Facebook</a> · <a href="https://www.linkedin.com/company/cobalt-cowork/" rel="noopener me">LinkedIn</a></p>
   <p>In collaboration with <a href="https://mellox.ai/" target="_blank" rel="noopener">Mellox AI, the AI marketing assistant for brands</a>.</p>
-  <p>We use the Meta Pixel (cookies) to measure our ads.</p>
+  <p>We use Google Analytics and the Meta Pixel (cookies) to measure visits and our ads.</p>
 </div></footer>
 </body>
 </html>

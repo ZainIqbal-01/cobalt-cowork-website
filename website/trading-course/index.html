@@ -400,6 +400,23 @@ dialog::backdrop{background:rgba(18,19,58,.62);backdrop-filter:blur(4px)}
   .clock .cd span{min-width:44px}
 }
 </style>
+<!-- Google Analytics 4 (G-NG31X2C74T). Loads in the background; off on ?test and local previews so tests never count -->
+<script>
+if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-NG31X2C74T'; document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-NG31X2C74T');
+  // Taps that leave the site to contact us (buttons that open a form are counted as generate_lead when sent)
+  addEventListener('click', e => {
+    const a = !e.defaultPrevented && e.target.closest?.('a[href*="wa.me"], a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    const href = a.getAttribute('href'), name = /wa\.me/.test(href) ? 'whatsapp_click' : /^tel:/.test(href) ? 'phone_click' : 'email_click';
+    gtag('event', name, { link_url: href.split('?')[0], link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 100) });
+  });
+}
+</script>
 <!-- Meta Pixel (dataset "Cobalt Cowork Website"). Off on ?test and local previews -->
 <script>
 if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
@@ -634,7 +651,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       <div><h4>Cobalt</h4><ul><li><a href="../">Co-working in Lahore</a></li><li><a href="../courses/">AI Product Engineer course</a></li><li><a href="../about/">About Cobalt</a></li><li><a href="../mellox-ai/">Mellox AI story</a></li></ul></div>
       <div><h4>Visit and contact</h4><ul><li>Cobalt Tower, Zarar Shaheed Road</li><li>Jora Pull, near Lahore Cantt, Lahore</li><li><a data-wa="question" href="https://wa.me/923039866762">WhatsApp 0303 9866762</a></li><li><a href="tel:+923054702171">Call 0305 4702171</a></li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 Cobalt Cowork · Lahore, Pakistan</span><span>We use the Meta Pixel (cookies) to measure our ads.</span><a href="https://mellox.ai/" target="_blank" rel="noopener">Built with Mellox AI</a></div>
+    <div class="legal"><span>© 2026 Cobalt Cowork · Lahore, Pakistan</span><span>We use Google Analytics and the Meta Pixel (cookies) to measure visits and our ads.</span><a href="https://mellox.ai/" target="_blank" rel="noopener">Built with Mellox AI</a></div>
   </div>
 </footer>
 
@@ -720,7 +737,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
 
   // Form
   const dlg = $('#dlg'), form = $('#form'), done = $('#done'), submit = $('#submit');
-  const open = () => { form.hidden = false; done.hidden = true; form.reset(); $$('.field', form).forEach(f => { f.classList.remove('bad'); $('.err', f).textContent = ''; }); submit.disabled = false; submit.textContent = 'Reserve my seat'; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => $('#f-name').focus(), 50); try { window.fbq?.('track', 'InitiateCheckout', { content_name: COURSE }); } catch {} };
+  const open = () => { form.hidden = false; done.hidden = true; form.reset(); $$('.field', form).forEach(f => { f.classList.remove('bad'); $('.err', f).textContent = ''; }); submit.disabled = false; submit.textContent = 'Reserve my seat'; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(() => $('#f-name').focus(), 50); try { window.fbq?.('track', 'InitiateCheckout', { content_name: COURSE }); window.gtag?.('event', 'form_open', { form_name: 'trading' }); } catch {} };
   const close = () => { stopGo(); dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
   $$('[data-open]').forEach(b => b.addEventListener('click', open));
   $('#dlg-x').addEventListener('click', close);
@@ -757,7 +774,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
     submit.disabled = true; submit.textContent = 'Sending…';
     const sent = bot ? true : await send(data);
     if (!sent && !bot) saveP(readP().concat(data));
-    try { if (!data.test && !bot) window.fbq?.('track', 'Lead', { content_name: COURSE }); } catch {}
+    try { if (!data.test && !bot) { window.fbq?.('track', 'Lead', { content_name: COURSE }); window.gtag?.('event', 'generate_lead', { form_name: 'trading', form_title: COURSE, lead_code: 'TRADE', saved: sent }); } } catch {}
     const first = data.name.split(' ')[0];
     $('#done-t').textContent = `You're in, ${first}.`;
     $('#done-s').textContent = sent ? 'Seat request received. We will call or WhatsApp you today with the batch dates.' : "Our form had a hiccup, so please send it on WhatsApp below and we'll take it from there.";

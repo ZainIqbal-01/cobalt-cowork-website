@@ -16,6 +16,23 @@ h1 { font: 500 clamp(2rem, 6vw, 3.4rem)/1.05 Outfit, system-ui, sans-serif; colo
 a { display: inline-block; margin: 18px 6px 0; padding: 14px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; background: #0E12F0; color: #fff; }
 a.wa { background: #ED622A; color: #12133A; }
 </style>
+<!-- Google Analytics 4 (G-NG31X2C74T). Loads in the background; off on ?test and local previews so tests never count -->
+<script>
+if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-NG31X2C74T'; document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-NG31X2C74T');
+  // Taps that leave the site to contact us (buttons that open a form are counted as generate_lead when sent)
+  addEventListener('click', e => {
+    const a = !e.defaultPrevented && e.target.closest?.('a[href*="wa.me"], a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    const href = a.getAttribute('href'), name = /wa\.me/.test(href) ? 'whatsapp_click' : /^tel:/.test(href) ? 'phone_click' : 'email_click';
+    gtag('event', name, { link_url: href.split('?')[0], link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 100) });
+  });
+}
+</script>
 </head>
 <body>
 <main>
