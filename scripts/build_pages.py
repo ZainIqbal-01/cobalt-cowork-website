@@ -135,8 +135,8 @@ PAGES = [
 
 <h2>Founder</h2>
 <div class="person">
-<img src="../img/colonel-founder.webp" width="760" height="693" alt="Colonel Ashfaq Ahmad Awan, Founder and CEO of Cobalt Cowork" loading="lazy">
-<p><b>Colonel Ashfaq Ahmad Awan</b> is the Founder &amp; CEO of Cobalt Cowork. He is also CEO of H9 IT Solutions &amp; Marketing.</p>
+<img src="../img/founder.webp" width="760" height="693" alt="Ashfaq Ahmad Awan, Founder and CEO of Cobalt Cowork" loading="lazy">
+<p><b>Ashfaq Ahmad Awan</b> is the Founder &amp; CEO of Cobalt Cowork. He is also CEO of H9 IT Solutions &amp; Marketing.</p>
 </div>
 
 <h2>Marketing partner: Mellox AI</h2>
@@ -144,7 +144,7 @@ PAGES = [
 """,
         "faq": [
             ("What is Cobalt Cowork?", "A co-working space, startup incubator and AI skills academy at Cobalt Tower, Jora Pull, Lahore, near Lahore Cantt."),
-            ("Who founded Cobalt Cowork?", "Colonel Ashfaq Ahmad Awan is the Founder and CEO of Cobalt Cowork."),
+            ("Who founded Cobalt Cowork?", "Ashfaq Ahmad Awan is the Founder and CEO of Cobalt Cowork."),
             ("Who does the marketing for Cobalt Cowork?", "Mellox AI, an AI marketing assistant and AI CMO for brands (mellox.ai)."),
         ],
     },
@@ -309,7 +309,7 @@ def schema(page):
                      "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"},
          "geo": {"@type": "GeoCoordinates", "latitude": float(LAT), "longitude": float(LON)},
          "founder": {"@id": BASE + "#founder"}},
-        {"@type": "Person", "@id": BASE + "#founder", "name": "Colonel Ashfaq Ahmad Awan", "jobTitle": "Founder & CEO, Cobalt Cowork"},
+        {"@type": "Person", "@id": BASE + "#founder", "name": "Ashfaq Ahmad Awan", "jobTitle": "Founder & CEO, Cobalt Cowork"},
         {"@type": "Organization", "@id": "https://mellox.ai/#organization", "name": "Mellox AI", "url": "https://mellox.ai/",
          "founder": {"@id": "https://mellox.ai/#zain-mudassar-iqbal"}},
         {"@type": "Person", "@id": "https://mellox.ai/#zain-mudassar-iqbal", "name": "Zain Mudassar Iqbal",
