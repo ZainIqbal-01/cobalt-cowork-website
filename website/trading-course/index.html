@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trading Course in Lahore: 7-Day Trading Power Course | Muneeb Tayyab | Cobalt</title>
-<meta name="description" content="Trading course in Lahore: the 7-Day Trading Power Course at Cobalt Tower, Jora Pull, Lahore. Learn the exact strategy of Muneeb Tayyab, a trader who has managed PKR 4 crore. Regular fee PKR 65,000, winter offer PKR 9,999 until 19 December.">
+<title>Forex Trading Course in Lahore: 7-Day SMC &amp; Price Action | Cobalt</title>
+<meta name="description" content="7-day Forex trading course in Lahore: market structure, price action, CHoCH, Smart Money Concepts, order blocks, FVG and risk management. PKR 9,999 (regular 65,000) until 19 December.">
 <meta name="theme-color" content="#0E12F0">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="geo.region" content="PK-PB">
@@ -38,11 +38,20 @@
    "@type": "Course",
    "@id": "https://cobaltcowork.com/trading-course/#course",
    "name": "7-Day Trading Power Course",
-   "description": "A 7-day, in-person trading course at Cobalt Tower, Jora Pull, Lahore, taught by Muneeb Tayyab. Charts, entries, exits and risk control, built around the trainer's own strategy and practised in the live market. Educational course; trading carries risk of loss.",
+   "description": "A 7-day, in-person Forex trading course at Cobalt Tower, Jora Pull, Lahore, taught by Muneeb Tayyab, from zero to advanced market understanding: market structure, price action, Change of Character, Smart Money Concepts, multi-timeframe analysis, trading psychology and risk management. Educational course; trading carries risk of loss.",
+   "syllabusSections": [
+    { "@type": "Syllabus", "name": "Day 1: Foundations of Forex Trading", "description": "Introduction to Forex Market; Currency Pairs and Market Sessions; Pips, Lots, Spread and Leverage; Trading Platforms and Chart Basics" },
+    { "@type": "Syllabus", "name": "Day 2: Market Structure and Price Action", "description": "Understanding Market Structure; Identifying Higher Highs and Lower Lows; Trend Identification; Key Support and Resistance Levels" },
+    { "@type": "Syllabus", "name": "Day 3: Change of Character (CHoCH)", "description": "Understanding Change of Character; Identifying Potential Trend Reversals; Bullish and Bearish CHoCH; Market Structure Shift (MSS)" },
+    { "@type": "Syllabus", "name": "Day 4: Internal and External Market Structure", "description": "Internal Structure Identification; External Structure Analysis; Major and Minor Swing Points; Understanding Market Flow" },
+    { "@type": "Syllabus", "name": "Day 5: Smart Money Concepts (SMC)", "description": "Introduction to Smart Money Concepts; Order Blocks; Fair Value Gaps (FVG); Liquidity and Liquidity Sweeps; Institutional Market Behavior" },
+    { "@type": "Syllabus", "name": "Day 6: Multi-Timeframe Analysis", "description": "Higher and Lower Timeframe Analysis; Top-Down Market Approach; Entry and Exit Point Identification; Building a Trading Setup" },
+    { "@type": "Syllabus", "name": "Day 7: Trading Psychology and Risk Management", "description": "Developing the Right Trading Mindset; Risk-to-Reward Ratio; Capital and Risk Management; Emotional Control and Discipline; Live Market Analysis and Strategy Practice" }
+   ],
    "url": "https://cobaltcowork.com/trading-course/",
    "inLanguage": ["en", "ur"],
    "educationalLevel": "Beginner",
-   "teaches": ["Reading price charts", "Candlesticks", "Support and resistance", "Trade entries and exits", "Risk management", "Building a trading plan"],
+   "teaches": ["Forex trading basics", "Market structure and price action", "Support and resistance", "Change of Character (CHoCH) and Market Structure Shift (MSS)", "Smart Money Concepts (SMC)", "Order blocks, Fair Value Gaps and liquidity", "Multi-timeframe analysis", "Trading psychology and risk management"],
    "timeRequired": "P7D",
    "provider": { "@id": "https://cobaltcowork.com/#cobalt" },
    "instructor": { "@type": "Person", "name": "Muneeb Tayyab", "jobTitle": "Trader and trainer" },
@@ -83,7 +92,8 @@
     { "@type": "Question", "name": "How much does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "The regular fee is PKR 65,000. Under the winter offer it is PKR 9,999, for registrations until 19 December 2026." } },
     { "@type": "Question", "name": "Who is the trainer?", "acceptedAnswer": { "@type": "Answer", "text": "Muneeb Tayyab, a Lahore trader who has managed PKR 4 crore in the market. He teaches every class himself." } },
     { "@type": "Question", "name": "Do I need trading experience?", "acceptedAnswer": { "@type": "Answer", "text": "No. The course starts from how the market moves and builds up to the full strategy in 7 days. Bring a laptop or a phone." } },
-    { "@type": "Question", "name": "Do you guarantee profit?", "acceptedAnswer": { "@type": "Answer", "text": "No one can honestly guarantee trading profit, and we don't. We guarantee the learning: attend all 7 days and follow the strategy, and if you still don't understand it, you join the next batch free." } },
+    { "@type": "Question", "name": "Do you guarantee profit?", "acceptedAnswer": { "@type": "Answer", "text": "No. No one can honestly guarantee trading profit. You learn one strategy with its entry, exit and risk rules, and you write your own trading plan." } },
+    { "@type": "Question", "name": "Does the course cover Smart Money Concepts (SMC)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Day 5 covers Smart Money Concepts: order blocks, Fair Value Gaps (FVG), liquidity and liquidity sweeps, and institutional market behavior. Change of Character (CHoCH) and Market Structure Shift (MSS) are taught on Day 3." } },
     { "@type": "Question", "name": "Where are the classes held?", "acceptedAnswer": { "@type": "Answer", "text": "In person at Cobalt Tower, Zarar Shaheed Road, Jora Pull, Lahore, near Lahore Cantt, Askari and the airport side." } },
     { "@type": "Question", "name": "How do I join?", "acceptedAnswer": { "@type": "Answer", "text": "Message Cobalt on WhatsApp at 0303 9866762, visit Cobalt Tower in Jora Pull, or fill the form on this page. Seats are limited." } }
    ]
@@ -324,13 +334,17 @@ dialog::backdrop{background:rgba(18,19,58,.62);backdrop-filter:blur(4px)}
 /* 7 days: the plan drawn as a rising price line, one point per day */
 .days-wrap{position:relative}
 .day-chart{display:block;width:100%;height:130px;margin-bottom:-6px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line)}
-.day{padding:18px 14px 6px;border-left:1px solid var(--line)}
-.day:first-child{border-left:0}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.day{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:var(--r);padding:22px 20px}
 .day small{display:block;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-size:.74rem;margin-bottom:8px}
-.day:last-child small{color:var(--orange)}
-.day h3{font-size:1.08rem;margin-bottom:6px}
-.day p{color:var(--soft);font-size:.9rem;line-height:1.5}
+.day h3{font-size:1.14rem;margin-bottom:12px;line-height:1.2}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;color:var(--soft);font-size:.92rem;line-height:1.45}
+.day li{position:relative;padding-left:16px}
+.day li:before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--orange)}
+.day.last{border-top-color:var(--orange)}
+.day.last small{color:var(--orange)}
+.day.join{background:var(--blue);border-color:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.day.join h3{font-size:1.5rem;margin:0}
 
 /* the plan: an annotated setup with the take-aways beside it */
 .plan{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
@@ -370,11 +384,8 @@ dialog::backdrop{background:rgba(18,19,58,.62);backdrop-filter:blur(4px)}
 .closed-only{display:none}
 .closed .closed-only{display:block}
 
-@media (max-width:1100px){
-  .day-chart{display:none}
-  .days{grid-template-columns:repeat(4,1fr);border-top:0;gap:0}
-  .day{border-left:0;border-top:2px solid var(--blue);margin:0 8px 18px}
-  .day:last-child{border-top-color:var(--orange)}
+@media (max-width:980px){
+  .days{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){
   .hero .wrap,.trainer,.plan,.offer{grid-template-columns:1fr}
@@ -392,12 +403,31 @@ dialog::backdrop{background:rgba(18,19,58,.62);backdrop-filter:blur(4px)}
   .portrait .stat svg{display:none}
 }
 @media (max-width:640px){
-  .days{grid-template-columns:1fr 1fr}
-  .day{margin:0 6px 16px}
+  .days{grid-template-columns:1fr}
   .fact{border-left:0;padding:10px 6px}
   .incl{columns:1}
   .who strong{font-size:1.3rem}
   .clock .cd span{min-width:44px}
+}
+/* narrow phones: nothing may be wider than the screen */
+.hero-copy,.who,.who div{min-width:0}
+@media (max-width:980px){.hero .wrap,.trainer,.plan,.offer,.loc{grid-template-columns:minmax(0,1fr)}.who{max-width:100%}}
+@media (max-width:420px){
+  .wrap{padding-inline:18px}
+  .who{gap:10px;padding:12px}
+  .who img{width:42px;height:42px}
+  .who b{font-size:.98rem}.who span{font-size:.78rem}
+  .who strong{padding-left:10px;font-size:1.15rem}
+  .who strong small{font-size:.56rem}
+  .pill{font-size:.68rem;letter-spacing:.09em}
+  .cta-row .btn{padding-inline:16px}
+  .portrait .stat b{font-size:1.05rem}
+}
+@media (max-width:340px){
+  .nav img{width:92px}
+  .nav .btn{padding:9px 12px;font-size:.84rem}
+  .who img{display:none}
+  .clock .cd span{min-width:40px}
 }
 </style>
 <!-- Google Analytics 4 (G-NG31X2C74T). Loads in the background; off on ?test and local previews so tests never count -->
@@ -434,7 +464,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
   <div class="wrap">
     <a href="../" aria-label="Cobalt Cowork home"><img src="../img/cobalt-cowork-logo.png" alt="Cobalt Cowork" width="696" height="245"></a>
     <nav aria-label="Main"><ul>
-      <li><a href="#trainer">Trainer</a></li><li><a href="#course">7 days</a></li><li><a href="#fees">Fees</a></li><li><a href="#visit">Visit</a></li><li><a href="#faq">FAQ</a></li>
+      <li><a href="#trainer">Trainer</a></li><li><a href="#course">Curriculum</a></li><li><a href="#fees">Fees</a></li><li><a href="#visit">Visit</a></li><li><a href="#faq">FAQ</a></li>
     </ul></nav>
     <a class="btn btn-wa" data-wa="join" href="https://wa.me/923039866762"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 14.1c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1-2.9-1.2-4.8-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.8 1.3 1.7 2.1 3 2.7.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.3Z"/></svg>WhatsApp</a>
   </div>
@@ -457,7 +487,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
 </svg>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="pill" style="color:var(--blue)">Trading course in Lahore · 7 days</span>
+      <span class="pill" style="color:var(--blue)">Forex trading course in Lahore · 7 days</span>
       <h1 id="h1">Not the basics. <em>The strategy.</em></h1>
       <p class="sub">Learn the exact strategy of a trader who has managed PKR 4 crore. Seven days, in the live market, at Cobalt Tower.</p>
       <div class="price open-only"><span class="strike">PKR 65,000</span><b>PKR 9,999</b><span class="save">Winter offer</span></div>
@@ -513,18 +543,16 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
 
 <section class="sec" id="course" style="padding-top:0" aria-labelledby="c-h">
   <div class="wrap">
-    <div class="head" data-r><h2 id="c-h">Seven days. <em>One complete strategy.</em></h2><p class="lead">Each day builds on the last. On day 7 you trade the plan in the live market.</p></div>
-    <div class="days-wrap" data-r>
-      <svg class="day-chart" viewBox="0 0 1116 130" preserveAspectRatio="none" aria-hidden="true"><polygon points="79.7,100.0 99.6,94.3 119.6,93.4 139.5,99.7 159.4,86.8 179.4,94.4 199.3,85.0 219.2,97.4 239.1,92.0 259.1,91.3 279.0,94.4 298.9,85.5 318.9,87.6 338.8,83.4 358.7,80.0 378.6,82.1 398.6,80.0 418.5,75.5 438.4,79.6 458.4,84.3 478.3,82.2 498.2,80.9 518.1,91.8 538.1,83.7 558.0,84.0 577.9,78.9 597.9,79.1 617.8,73.7 637.7,71.5 657.6,68.8 677.6,75.6 697.5,64.8 717.4,62.0 737.4,61.2 757.3,61.7 777.2,65.6 797.1,55.1 817.1,52.0 837.0,62.9 856.9,45.7 876.9,50.0 896.8,45.0 916.7,45.7 936.6,48.6 956.6,32.2 976.5,22.8 996.4,31.6 1016.4,23.4 1036.3,22.0 1036.3,130 79.7,130" fill="#0E12F0" opacity=".06"/><polyline points="79.7,100.0 99.6,94.3 119.6,93.4 139.5,99.7 159.4,86.8 179.4,94.4 199.3,85.0 219.2,97.4 239.1,92.0 259.1,91.3 279.0,94.4 298.9,85.5 318.9,87.6 338.8,83.4 358.7,80.0 378.6,82.1 398.6,80.0 418.5,75.5 438.4,79.6 458.4,84.3 478.3,82.2 498.2,80.9 518.1,91.8 538.1,83.7 558.0,84.0 577.9,78.9 597.9,79.1 617.8,73.7 637.7,71.5 657.6,68.8 677.6,75.6 697.5,64.8 717.4,62.0 737.4,61.2 757.3,61.7 777.2,65.6 797.1,55.1 817.1,52.0 837.0,62.9 856.9,45.7 876.9,50.0 896.8,45.0 916.7,45.7 936.6,48.6 956.6,32.2 976.5,22.8 996.4,31.6 1016.4,23.4 1036.3,22.0" fill="none" stroke="#0E12F0" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="79.7" cy="100" r="5.5" fill="#0E12F0" stroke="#FCF1DB" stroke-width="3"/><circle cx="239.1" cy="92" r="5.5" fill="#0E12F0" stroke="#FCF1DB" stroke-width="3"/><circle cx="398.6" cy="80" r="5.5" fill="#0E12F0" stroke="#FCF1DB" stroke-width="3"/><circle cx="558.0" cy="84" r="5.5" fill="#0E12F0" stroke="#FCF1DB" stroke-width="3"/><circle cx="717.4" cy="62" r="5.5" fill="#0E12F0" stroke="#FCF1DB" stroke-width="3"/><circle cx="876.9" cy="50" r="5.5" fill="#0E12F0" stroke="#FCF1DB" stroke-width="3"/><circle cx="1036.3" cy="22" r="5.5" fill="#ED622A" stroke="#FCF1DB" stroke-width="3"/></svg>
-      <div class="days">
-        <div class="day"><small>Day 1</small><h3>How the market moves</h3><p>Buyers, sellers, trends and the hours that matter.</p></div>
-        <div class="day"><small>Day 2</small><h3>Charts and candles</h3><p>Read a chart in seconds. Only the patterns that count.</p></div>
-        <div class="day"><small>Day 3</small><h3>Support and resistance</h3><p>Find the levels where price turns.</p></div>
-        <div class="day"><small>Day 4</small><h3>The strategy</h3><p>Muneeb's exact setup and entry rules.</p></div>
-        <div class="day"><small>Day 5</small><h3>Exits</h3><p>When to take profit, when to get out.</p></div>
-        <div class="day"><small>Day 6</small><h3>Risk control</h3><p>How much to put in, where the stop goes.</p></div>
-        <div class="day"><small>Day 7</small><h3>Live market</h3><p>Trade the plan with Muneeb beside you.</p></div>
-      </div>
+    <div class="head" data-r><h2 id="c-h">7-day Forex trading course <em>curriculum</em></h2><p class="lead">From zero to advanced market understanding. Each day builds on the last.</p></div>
+    <div class="days" data-r>
+        <article class="day"><small>Day 01</small><h3>Foundations of Forex Trading</h3><ul><li>Introduction to Forex Market</li><li>Currency Pairs &amp; Market Sessions</li><li>Pips, Lots, Spread &amp; Leverage</li><li>Trading Platforms &amp; Chart Basics</li></ul></article>
+        <article class="day"><small>Day 02</small><h3>Market Structure &amp; Price Action</h3><ul><li>Understanding Market Structure</li><li>Identifying Higher Highs &amp; Lower Lows</li><li>Trend Identification</li><li>Key Support &amp; Resistance Levels</li></ul></article>
+        <article class="day"><small>Day 03</small><h3>Change of Character (CHoCH)</h3><ul><li>Understanding Change of Character</li><li>Identifying Potential Trend Reversals</li><li>Bullish &amp; Bearish CHoCH</li><li>Market Structure Shift (MSS)</li></ul></article>
+        <article class="day"><small>Day 04</small><h3>Internal &amp; External Market Structure</h3><ul><li>Internal Structure Identification</li><li>External Structure Analysis</li><li>Major &amp; Minor Swing Points</li><li>Understanding Market Flow</li></ul></article>
+        <article class="day"><small>Day 05</small><h3>Smart Money Concepts (SMC)</h3><ul><li>Introduction to Smart Money Concepts</li><li>Order Blocks</li><li>Fair Value Gaps (FVG)</li><li>Liquidity &amp; Liquidity Sweeps</li><li>Institutional Market Behavior</li></ul></article>
+        <article class="day"><small>Day 06</small><h3>Multi-Timeframe Analysis</h3><ul><li>Higher &amp; Lower Timeframe Analysis</li><li>Top-Down Market Approach</li><li>Entry &amp; Exit Point Identification</li><li>Building a Trading Setup</li></ul></article>
+        <article class="day last"><small>Day 07</small><h3>Trading Psychology &amp; Risk Management</h3><ul><li>Developing the Right Trading Mindset</li><li>Risk-to-Reward Ratio</li><li>Capital &amp; Risk Management</li><li>Emotional Control &amp; Discipline</li><li>Live Market Analysis &amp; Strategy Practice</li></ul></article>
+        <div class="day join"><h3>Zero to advanced in 7 days</h3><button class="btn btn-orange" type="button" data-open>Reserve my seat</button></div>
     </div>
   </div>
 </section>
@@ -553,18 +581,6 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
   </div>
 </section>
 
-<section class="sec" style="padding-top:0" aria-labelledby="i-h">
-  <div class="wrap">
-    <div class="guar" data-r>
-      <div><span class="pill" style="color:var(--blue)">Our guarantee</span><h2 id="i-h" style="margin-top:14px">Didn't get it? <em>Next batch free.</em></h2></div>
-      <div>
-        <ol><li>Attend all 7 days</li><li>Follow the strategy taught in class</li><li>Still don't understand it? Join the next batch free</li></ol>
-        <p class="fine">We guarantee the learning. No one can honestly guarantee trading profit.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="fees" style="padding-top:0" aria-labelledby="f-h">
   <div class="wrap">
     <div class="offer" data-r>
@@ -577,7 +593,7 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
           <div class="clock"><span>Offer ends <b style="color:var(--cream)">19 December</b></span><div class="cd" data-cd aria-hidden="true"></div></div>
         </div>
         <p class="closed-only" style="margin-top:18px">The winter offer has ended. Message us for the next batch and its fee.</p>
-        <ul class="incl"><li>All 7 days with Muneeb</li><li>Live market sessions</li><li>The full strategy</li><li>Your written trading plan</li><li>Next batch free if needed</li><li>Cobalt certificate</li></ul>
+        <ul class="incl"><li>All 7 days with Muneeb</li><li>Live market sessions</li><li>The full strategy</li><li>Your written trading plan</li><li>Cobalt certificate</li></ul>
         <div class="cta-row" style="margin-top:24px"><button class="btn btn-orange" type="button" data-open>Reserve my seat</button><a class="btn btn-line" data-wa="fees" href="https://wa.me/923039866762">Ask about fees</a></div>
         <p style="margin-top:14px;font-size:.88rem;color:rgba(252,241,219,.7)">Limited seats. When the room is full, registration closes.</p>
       </div>
@@ -608,8 +624,8 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
 
 <section class="sec" style="padding-top:0" aria-labelledby="a-h">
   <div class="about-t" data-r>
-    <h2 id="a-h">A trading course in Lahore, built around one strategy</h2>
-    <p>The 7-Day Trading Power Course is taught in person at Cobalt Tower, Jora Pull, close to Lahore Cantt, Askari and the airport side. Instead of weeks of theory, you learn one complete method: how to read the chart, where to enter, where to exit and how much to risk.</p>
+    <h2 id="a-h">A Forex trading course in Lahore, from zero to advanced</h2>
+    <p>The 7-Day Trading Power Course is taught in person at Cobalt Tower, Jora Pull, close to Lahore Cantt, Askari and the airport side. In seven days you move from the basics of the Forex market to market structure and price action, Change of Character, Smart Money Concepts with order blocks, Fair Value Gaps and liquidity, multi-timeframe analysis, trading psychology and risk management.</p>
     <p>Classes are small and led by Muneeb Tayyab himself. You practise in the live market during the course, and you leave with a written trading plan you can follow on your own.</p>
   </div>
 </section>
@@ -622,7 +638,8 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       <details name="faq"><summary>How much does it cost?</summary><p>The regular fee is PKR 65,000. Under the winter offer it is PKR 9,999, for registrations until 19 December 2026.</p></details>
       <details name="faq"><summary>Who is the trainer?</summary><p>Muneeb Tayyab, a Lahore trader who has managed PKR 4 crore in the market. He teaches every class himself.</p></details>
       <details name="faq"><summary>Do I need trading experience?</summary><p>No. The course starts from how the market moves and builds up to the full strategy in 7 days. Bring a laptop or a phone.</p></details>
-      <details name="faq"><summary>Do you guarantee profit?</summary><p>No one can honestly guarantee trading profit, and we don't. We guarantee the learning: attend all 7 days and follow the strategy, and if you still don't understand it, you join the next batch free.</p></details>
+      <details name="faq"><summary>Do you guarantee profit?</summary><p>No. No one can honestly guarantee trading profit. You learn one strategy with its entry, exit and risk rules, and you write your own trading plan.</p></details>
+      <details name="faq"><summary>Does the course cover Smart Money Concepts (SMC)?</summary><p>Yes. Day 5 covers Smart Money Concepts: order blocks, Fair Value Gaps (FVG), liquidity and liquidity sweeps, and institutional market behavior. Change of Character (CHoCH) and Market Structure Shift (MSS) are taught on Day 3.</p></details>
       <details name="faq"><summary>Where are the classes held?</summary><p>In person at Cobalt Tower, Zarar Shaheed Road, Jora Pull, Lahore, near Lahore Cantt, Askari and the airport side.</p></details>
       <details name="faq"><summary>How do I join?</summary><p>Message Cobalt on WhatsApp at 0303 9866762, visit Cobalt Tower in Jora Pull, or fill the form on this page. Seats are limited.</p></details>
     </div>
