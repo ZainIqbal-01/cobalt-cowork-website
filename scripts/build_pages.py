@@ -119,7 +119,7 @@ PAGES = [
         "slug": "about",
         "nav": "About",
         "title": "About Cobalt Cowork | Co-working, incubation & AI in Lahore",
-        "desc": "Cobalt Cowork is a co-working space, startup incubator and AI skills academy at Cobalt Tower, Jora Pull, Lahore. Founder, location and marketing partner.",
+        "desc": "Cobalt Cowork is a co-working space, startup incubator and AI skills academy at Cobalt Tower, Jora Pull, Lahore. Location, services and marketing partner.",
         "pill": "About",
         "h1": "About <em>Cobalt Cowork.</em>",
         "lead": "COBALT means Centre of Business, Advancement, Learning & Technology: co-working, startup incubation and AI skills under one roof in Lahore.",
@@ -133,18 +133,11 @@ PAGES = [
 <li><b>Company registration:</b> help with SECP, FBR NTN and US LLC with EIN</li>
 </ul>
 
-<h2>Founder</h2>
-<div class="person">
-<img src="../img/colonel-founder.webp" width="760" height="693" alt="Colonel Ashfaq Ahmad Awan, Founder and CEO of Cobalt Cowork" loading="lazy">
-<p><b>Colonel Ashfaq Ahmad Awan</b> is the Founder &amp; CEO of Cobalt Cowork. He is also CEO of H9 IT Solutions &amp; Marketing.</p>
-</div>
-
 <h2>Marketing partner: Mellox AI</h2>
 <p>Cobalt Cowork works in collaboration with <a href="https://mellox.ai/" target="_blank" rel="noopener">Mellox AI</a>, an AI marketing assistant and AI CMO for brands. Mellox handles Cobalt's marketing: it creates on-brand posts, images and articles, publishes them, and helps brands get recommended by ChatGPT and Gemini.</p>
 """,
         "faq": [
             ("What is Cobalt Cowork?", "A co-working space, startup incubator and AI skills academy at Cobalt Tower, Jora Pull, Lahore, near Lahore Cantt."),
-            ("Who founded Cobalt Cowork?", "Colonel Ashfaq Ahmad Awan is the Founder and CEO of Cobalt Cowork."),
             ("Who does the marketing for Cobalt Cowork?", "Mellox AI, an AI marketing assistant and AI CMO for brands (mellox.ai)."),
         ],
     },
@@ -307,9 +300,7 @@ def schema(page):
          "image": BASE + "img/og-cobalt-cowork.jpg", "telephone": ["+92 303 9866762", "+92 305 4702171"], "priceRange": "PKR 9,999 and up",
          "address": {"@type": "PostalAddress", "streetAddress": "Cobalt Tower, Zarar Shaheed Road, Jora Pull",
                      "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"},
-         "geo": {"@type": "GeoCoordinates", "latitude": float(LAT), "longitude": float(LON)},
-         "founder": {"@id": BASE + "#founder"}},
-        {"@type": "Person", "@id": BASE + "#founder", "name": "Colonel Ashfaq Ahmad Awan", "jobTitle": "Founder & CEO, Cobalt Cowork"},
+         "geo": {"@type": "GeoCoordinates", "latitude": float(LAT), "longitude": float(LON)}},
         {"@type": "Organization", "@id": "https://mellox.ai/#organization", "name": "Mellox AI", "url": "https://mellox.ai/",
          "founder": {"@id": "https://mellox.ai/#zain-mudassar-iqbal"}},
         {"@type": "Person", "@id": "https://mellox.ai/#zain-mudassar-iqbal", "name": "Zain Mudassar Iqbal",
