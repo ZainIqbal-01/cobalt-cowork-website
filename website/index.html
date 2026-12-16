@@ -86,8 +86,18 @@
       "publisher": { "@id": "https://cobaltcowork.com/#cobalt" }
     },
     {
+      "@type": "Person",
+      "@id": "https://cobaltcowork.com/#founder",
+      "name": "Colonel Ashfaq Ahmad Awan",
+      "alternateName": ["Ashfaq Ahmad Awan", "Colonel Ashfaq"],
+      "jobTitle": "Founder & CEO, Cobalt Cowork",
+      "image": "https://cobaltcowork.com/img/colonel-founder.webp",
+      "worksFor": { "@id": "https://cobaltcowork.com/#cobalt" }
+    },
+    {
       "@type": ["LocalBusiness", "EducationalOrganization"],
       "@id": "https://cobaltcowork.com/#cobalt",
+      "founder": { "@id": "https://cobaltcowork.com/#founder" },
       "url": "https://cobaltcowork.com/",
       "name": "Cobalt Cowork",
       "alternateName": ["Cobalt", "Cobalt Co-working Space", "Cobalt Coworking Lahore", "Cobalt Workspace", "Cobalt Company", "Cobalt Tower", "Cobalt: Centre of Business, Advancement, Learning & Technology"],
@@ -489,6 +499,38 @@ p { margin: 0; }
 
 .foot-pages { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-block: 18px; font-size: .92rem; }
 .foot-pages a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* founder */
+.founder { padding-block: 0 clamp(10px, 3vw, 40px); }
+.founder-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.founder-art { --fd: min(290px, 74vw); position: relative; width: var(--fd); height: calc(var(--fd) * 1.12); justify-self: center; }
+.founder-art::before { content: ""; position: absolute; left: -13px; bottom: -13px; width: calc(100% + 26px); aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgba(14, 18, 240, .4); box-sizing: border-box; }
+.founder-disc { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--orange); }
+.founder-cut { position: absolute; inset: 0; overflow: hidden; border-radius: 0 0 calc(var(--fd) / 2) calc(var(--fd) / 2); }
+.founder-cut img { position: absolute; left: -10%; bottom: 0; width: 120%; max-width: none; }
+.founder-dot { position: absolute; display: block; }
+.founder-dot.a { width: 38px; height: 38px; border-radius: 50%; background: var(--blue); right: -4px; top: 22%; }
+.founder-dot.b { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); left: 0; top: 34%; transform: rotate(14deg); }
+.founder-copy { display: grid; gap: 16px; justify-items: start; }
+.founder-copy .pill { color: var(--ink); }
+.founder-copy h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: var(--ink); max-width: 16ch; }
+.founder-role { font-family: var(--display); font-size: 1.25rem; letter-spacing: -.01em; color: var(--blue); line-height: 1.3; }
+.founder-copy .btn { margin-top: 8px; }
+@media (max-width: 860px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 40px; }
+  .founder-copy { justify-items: center; text-align: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .founder-art[data-reveal] { transform: none; }
+  .js .founder-disc { transform: scale(.55); transition: transform .9s var(--ease); }
+  .js .founder-cut img { transform: translateY(14%); transition: transform 1s var(--ease) .12s; }
+  .js .founder-art.in .founder-disc, .js .founder-art.in .founder-cut img { transform: none; }
+  .founder-art::before { animation: founderSpin 48s linear infinite; }
+  .founder-dot.a { animation: founderBob 5s ease-in-out infinite; }
+  .founder-dot.b { animation: founderBob 6s ease-in-out -2s infinite; }
+}
+@keyframes founderSpin { to { transform: rotate(360deg); } }
+@keyframes founderBob { 50% { translate: 0 -12px; } }
 
 /* final cta + find us */
 /* gravity playground: brand C's fall, pile up on the blue section and can be pushed, grabbed and thrown */
@@ -1212,6 +1254,25 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       <details name="faq"><summary>Do you offer startup incubation in Lahore?</summary><p>Yes. Cobalt runs a 6-month incubation program: idea, registration, build, launch and a Demo Day with investors. Packages start from PKR 4,000 a month.</p></details>
       <details name="faq"><summary>Do you teach AI courses in Lahore?</summary><p>Yes. Cobalt runs AI Product Engineer, a 3-month course: build a live AI product, then a guaranteed internship. PKR 22,000 in three payments, 45 seats, no entry test. There is also a free 1-hour AI class. Details at cobaltcowork.com/courses/.</p></details>
       <details name="faq"><summary>Do you help with company registration?</summary><p>Yes. We help with SECP private limited registration, FBR NTN, and US LLC with EIN.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec founder" id="founder" aria-labelledby="founder-name">
+  <div class="wrap founder-grid">
+    <div class="founder-art" data-reveal>
+      <span class="founder-disc" aria-hidden="true"></span>
+      <div class="founder-cut"><img src="img/colonel-founder.webp" width="760" height="693" alt="Colonel Ashfaq Ahmad Awan, Founder and CEO of Cobalt Cowork" loading="lazy" decoding="async"></div>
+      <span class="founder-dot a" aria-hidden="true"></span>
+      <span class="founder-dot b" aria-hidden="true"></span>
+    </div>
+    <div class="founder-copy">
+      <span class="pill" data-reveal>Our founder</span>
+      <h2 id="founder-name" data-reveal style="--d:.08s">Colonel Ashfaq Ahmad Awan</h2>
+      <p class="founder-role" data-reveal style="--d:.14s">Founder &amp; CEO, Cobalt Cowork</p>
+      <p class="lead" data-reveal style="--d:.2s">He leads Cobalt from Cobalt Tower at Jora Pull: one place where freelancers, students and founders can work, learn and start their companies. He is also CEO of H9 IT Solutions &amp; Marketing.</p>
+      <a class="btn btn-line" data-reveal style="--d:.26s" data-form="tour" data-wa="Hi Cobalt, I'd like to book a free tour of the co-working space. COWORK" href="https://wa.me/923039866762">Come meet the team</a>
     </div>
   </div>
 </section>
