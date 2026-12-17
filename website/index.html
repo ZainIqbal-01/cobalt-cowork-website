@@ -47,9 +47,10 @@
       "name": "Zain Mudassar Iqbal",
       "alternateName": ["Zain Iqbal", "Zain Mudassar"],
       "knowsAbout": ["AI marketing", "AI CMO", "Generative engine optimization", "Search engine optimization", "Startups in Lahore"],
-      "jobTitle": "Founder & CEO",
-      "description": "Zain Mudassar Iqbal is the Founder and CEO of Mellox AI, an AI marketing assistant and AI CMO for brands.",
-      "worksFor": { "@id": "https://mellox.ai/#organization" },
+      "jobTitle": "Founder & CEO, Mellox AI; Founding Member & Chief Growth Officer (CGO), Cobalt Cowork",
+      "description": "Zain Mudassar Iqbal is the Founder and CEO of Mellox AI, an AI marketing assistant and AI CMO for brands, and a founding member and Chief Growth Officer of Cobalt Cowork.",
+      "image": "https://cobaltcowork.com/img/zain-mudassar-iqbal.webp",
+      "worksFor": [{ "@id": "https://mellox.ai/#organization" }, { "@id": "https://cobaltcowork.com/#cobalt" }],
       "url": "https://www.linkedin.com/in/zain-mudassar-iqbal/",
       "sameAs": ["https://www.linkedin.com/in/zain-mudassar-iqbal/"]
     },
@@ -87,9 +88,19 @@
     },
     {
       "@type": "Person",
+      "@id": "https://cobaltcowork.com/#muhammad-umar-riaz",
+      "name": "Muhammad Umar Riaz",
+      "alternateName": ["Umar Riaz", "Uncoded Umar"],
+      "jobTitle": "Founding Member & Chief Operating Officer (COO), Cobalt Cowork",
+      "description": "Muhammad Umar Riaz is a software engineer, a founding member and Chief Operating Officer of Cobalt Cowork, Co-Founder and CTO of Mellox AI, and founder of the software studio AntroSys.",
+      "image": "https://cobaltcowork.com/img/muhammad-umar-riaz.webp",
+      "worksFor": [{ "@id": "https://cobaltcowork.com/#cobalt" }, { "@id": "https://mellox.ai/#organization" }]
+    },
+    {
+      "@type": "Person",
       "@id": "https://cobaltcowork.com/#founder",
       "name": "Ashfaq Ahmad Awan",
-      "jobTitle": "Founder & CEO, Cobalt Cowork",
+      "jobTitle": "Founder & Chief Executive Officer (CEO), Cobalt Cowork",
       "image": "https://cobaltcowork.com/img/founder.webp",
       "worksFor": { "@id": "https://cobaltcowork.com/#cobalt" }
     },
@@ -97,6 +108,7 @@
       "@type": ["LocalBusiness", "EducationalOrganization"],
       "@id": "https://cobaltcowork.com/#cobalt",
       "founder": { "@id": "https://cobaltcowork.com/#founder" },
+      "employee": [{ "@id": "https://mellox.ai/#zain-mudassar-iqbal" }, { "@id": "https://cobaltcowork.com/#muhammad-umar-riaz" }],
       "url": "https://cobaltcowork.com/",
       "name": "Cobalt Cowork",
       "alternateName": ["Cobalt", "Cobalt Co-working Space", "Cobalt Coworking Lahore", "Cobalt Workspace", "Cobalt Company", "Cobalt Tower", "Cobalt: Centre of Business, Advancement, Learning & Technology"],
@@ -349,6 +361,19 @@ p { margin: 0; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
 .hero h1 .line > span { display: inline-block; }
 .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+.hero-partners { display: grid; justify-items: center; gap: 16px; margin-top: 32px; }
+.hero-partners-label { display: flex; align-items: center; gap: 14px; width: min(340px, 86vw); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft); }
+.hero-partners-label::before, .hero-partners-label::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+.hero-logos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px clamp(28px, 5vw, 48px); }
+.hero-logos a { --lh: 34px; display: inline-flex; align-items: center; gap: 8px; height: var(--lh); color: var(--ink); opacity: .9; transition: opacity .25s; }
+.hero-logos a:hover { opacity: 1; }
+.hero-logos .mx { height: var(--lh); width: auto; }
+.hero-logos b { font-family: var(--display); font-size: calc(var(--lh) * .76); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.hero-logos .antro { height: var(--lh); width: auto; }
+@media (max-width: 560px) {
+  .hero-partners { gap: 12px; margin-top: 26px; }
+  .hero-logos a { --lh: 28px; }
+}
 .hero-media { position: relative; margin-top: clamp(40px, 6vw, 72px); overflow-x: clip; overflow-y: visible; padding-top: 70px; margin-top: calc(clamp(40px, 6vw, 72px) - 70px); }
 /* full-bleed so the photo meets the blue band edge to edge (no cream corners) */
 .hero-frame { position: relative; overflow: hidden; height: clamp(420px, 50vw, 700px); width: 100%; }
@@ -372,7 +397,9 @@ p { margin: 0; }
 .story .link-arrow { margin-top: 40px; color: #fff; }
 
 /* oval photo row straddling blue and cream */
-.ovals { background: linear-gradient(to bottom, var(--blue) 0 58%, var(--cream) 58% 100%); padding-bottom: 28px; }
+.ovals { background: var(--cream); padding-bottom: 28px; isolation: isolate; overflow-x: clip; }
+.ovals-row { position: relative; }
+.ovals-row::before { content: ""; position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 62%; transform: translateX(-50%); background: var(--blue); }
 .ovals-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(12px, 2vw, 28px); margin-top: calc(-1 * clamp(40px, 6vw, 90px)); }
 .oval { border-radius: 999px; overflow: hidden; aspect-ratio: 3 / 4.6; background: var(--cream-2); transition: transform .5s var(--ease); }
 .oval:nth-child(even) { transform: translateY(26px); }
@@ -518,6 +545,50 @@ p { margin: 0; }
 @media (max-width: 860px) {
   .founder-grid { grid-template-columns: 1fr; gap: 40px; }
   .founder-copy { justify-items: center; text-align: center; }
+}
+/* team: CEO across the first row, the two founding members side by side below, all left-aligned */
+.team-head { margin-bottom: clamp(30px, 4vw, 48px); }
+.team-head .pill { color: var(--ink); }
+.team-grid { display: grid; gap: 0; }
+.person { display: grid; align-content: start; justify-items: start; gap: 26px; padding-inline: clamp(20px, 3vw, 44px); }
+.person .founder-art { --fd: min(200px, 56vw); justify-self: start; margin-left: 10px; height: calc(var(--fd) * 1.12); }
+/* row 1: CEO across the full width, photo left, text right */
+.person.person-lead { padding: 0 0 clamp(40px, 5vw, 60px); grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(36px, 6vw, 96px); border-bottom: 2px dotted var(--orange); }
+.person-lead .founder-art { --fd: min(260px, 66vw); }
+.person-lead .person-copy h3 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.person-lead .person-copy .founder-role { font-size: 1.15rem; }
+.person-lead .person-copy .lead { font-size: 1.04rem; max-width: 62ch; margin-top: 4px; }
+/* row 2: two founding members, dotted orange line between */
+.team-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: clamp(40px, 5vw, 60px); }
+.team-row .person + .person { border-left: 2px dotted var(--orange); }
+.team-row .person:first-child { padding-left: 0; }
+.team-row .person:last-child { padding-right: 0; }
+.person-head { display: grid; gap: 8px; justify-items: start; }
+.team-row .person { display: block; }
+.team-row .person::after { content: ""; display: block; clear: both; }
+.team-row .person .founder-art { --fd: min(170px, 46vw); float: left; margin: 4px 30px 16px 10px; }
+.team-row .person-copy { display: block; }
+.team-row .person-head { padding-top: clamp(14px, 2.4vw, 34px); }
+.team-row .person-copy .lead { margin-top: 18px; max-width: none; }
+.person .founder-art::before { left: -10px; bottom: -10px; width: calc(100% + 20px); }
+.person .founder-dot.a { width: 28px; height: 28px; background: var(--dot, var(--blue)); }
+.person .founder-dot.b { width: 22px; height: 22px; border-radius: 6px; }
+.member-art .founder-disc { background: var(--disc, var(--orange)); }
+.member-art .member-photo { position: absolute; left: 7px; bottom: 7px; width: calc(var(--fd) - 14px); height: calc(var(--fd) - 14px); border-radius: 50%; object-fit: cover; }
+.person-copy { display: grid; gap: 8px; justify-items: start; text-align: left; width: 100%; }
+.person-kicker { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); }
+.person-copy h3 { font-family: var(--display); font-size: clamp(1.4rem, 1.9vw, 1.75rem); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.person-copy .founder-role { font-size: 1.02rem; }
+.person-copy .lead { font-size: .98rem; margin-top: 6px; }
+.person-copy .lead a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.person-copy .lead a:hover { color: var(--orange); }
+@media (max-width: 860px) {
+  .team-row { grid-template-columns: 1fr; row-gap: 26px; }
+  .person.person-lead { grid-template-columns: 1fr; row-gap: 26px; }
+  .team-row .person .founder-art { --fd: min(120px, 32vw); margin: 4px 20px 12px 10px; }
+  .team-row .person-head { padding-top: 6px; }
+  .team-row .person { padding-inline: 0; }
+  .team-row .person + .person { border-left: 0; border-top: 2px dotted var(--orange); margin-top: 40px; padding-top: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .js .founder-art[data-reveal] { transform: none; }
@@ -756,9 +827,10 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
   .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
   .js [data-reveal].in { opacity: 1; transform: none; }
   .js .hero h1 .line > span { transform: translateY(105%); animation: rise 1s var(--ease) forwards; animation-delay: var(--d, .1s); }
-  .js .hero-kicker, .js .hero-ctas { opacity: 0; animation: fade .9s var(--ease) forwards; }
+  .js .hero-kicker, .js .hero-ctas, .js .hero-partners { opacity: 0; animation: fade .9s var(--ease) forwards; }
   .js .hero-kicker { animation-delay: .05s; }
   .js .hero-ctas { animation-delay: .45s; }
+  .js .hero-partners { animation-delay: .6s; }
   .js .sticker { animation: pop .8s var(--ease) .8s both; }
   .js .hero-frame img { animation: settle 2.2s var(--ease) both; }
   @keyframes settle { from { scale: 1.14; } to { scale: 1; } }
@@ -791,18 +863,34 @@ summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; 
 @media (max-width: 860px) {
   body { font-size: 16px; }
   .ovals { background: linear-gradient(to bottom, var(--blue) 0 130px, var(--cream) 130px 100%); }
+  .ovals-row::before { display: none; }
   .facts { grid-template-columns: 1fr 1fr; }
   .fact:nth-child(3) { padding-left: 0; border-left: 0; }
   .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
   .wa-float { display: none; }
-  .seat-bar { display: flex; position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 45; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 999px; background: var(--ink); color: var(--cream); box-shadow: 0 16px 36px -14px rgba(18,19,58,.6); transform: translateY(140%); transition: transform .45s var(--ease); }
-  .seat-bar.show { transform: none; }
-  .seat-bar .p { flex: 1 1 auto; min-width: 0; line-height: 1.2; font-size: .74rem; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .seat-bar .p b { display: block; font-family: var(--display); font-size: 1.05rem; font-weight: 600; opacity: 1; color: #fff; }
-  .seat-bar .btn { min-height: 44px; padding: 0 16px; font-size: .88rem; flex-shrink: 0; white-space: nowrap; }
-  .seat-bar { padding-left: 16px; }
-  @media (max-width: 360px) { .seat-bar .wa-round { display: none; } }
-  .seat-bar .wa-round { flex-shrink: 0; }
+  .seat-bar { --gap: 10px; display: flex; position: fixed; z-index: 45; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 2 * var(--gap)); padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--ink); color: var(--cream); box-shadow: 0 16px 36px -14px rgba(18,19,58,.6); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; opacity: 0; pointer-events: none; transform: translateY(18px) scale(.92); transition: transform .45s var(--ease), opacity .3s, top .35s var(--ease), bottom .35s var(--ease), left .35s var(--ease), right .35s var(--ease); }
+  .seat-bar.show { opacity: 1; pointer-events: auto; transform: none; }
+  .seat-bar.dragging { transition: none; cursor: grabbing; }
+  .seat-bar[data-corner$="r"] { right: max(var(--gap), env(safe-area-inset-right)); }
+  .seat-bar[data-corner$="l"] { left: max(var(--gap), env(safe-area-inset-left)); }
+  .seat-bar[data-corner^="b"] { bottom: calc(var(--gap) + env(safe-area-inset-bottom)); }
+  .seat-bar[data-corner^="t"] { top: 92px; }
+  .seat-bar .p { min-width: 0; line-height: 1.15; font-size: .7rem; opacity: .85; white-space: nowrap; }
+  .seat-bar .p b { display: block; font-family: var(--display); font-size: .98rem; font-weight: 600; opacity: 1; color: #fff; }
+  .seat-bar .btn { min-height: 40px; padding: 0 14px; font-size: .84rem; flex-shrink: 0; white-space: nowrap; }
+  .seat-bar .wa-round { flex-shrink: 0; width: 40px; height: 40px; }
+  .seat-bar .wa-round svg { width: 20px; height: 20px; }
+  .seat-toggle { flex-shrink: 0; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(252, 241, 219, .14); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .seat-toggle svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+  /* closed: only WhatsApp + arrow. The arrow points to where the bar will open (towards the middle of the screen) */
+  .seat-bar:not(.open) { padding: 6px; gap: 6px; }
+  .seat-bar:not(.open) .p, .seat-bar:not(.open) .btn { display: none; }
+  .seat-bar[data-corner$="r"] .seat-toggle { order: -1; }
+  .seat-bar[data-corner$="r"] .seat-toggle svg { transform: rotate(180deg); }
+  .seat-bar[data-corner$="r"].open .seat-toggle svg { transform: none; }
+  .seat-bar[data-corner$="l"].open .seat-toggle svg { transform: rotate(180deg); }
+  .seat-bar[data-corner$="r"].open { padding: 6px; }
+  .seat-bar[data-corner$="r"].open .p { margin-left: 2px; }
   footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
   .seat, .incu-top, .split, .faq, .final-grid, .free-class { grid-template-columns: 1fr; }
   .seat-photo { position: relative; top: 0; aspect-ratio: 4 / 4.2; border-radius: 200px 200px var(--r) var(--r); }
@@ -940,6 +1028,13 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
     <div class="hero-ctas">
       <a class="btn btn-blue" data-form="seat" data-wa="Hi Cobalt, I want the PKR 9,999 co-working seat. COWORK" href="https://wa.me/923039866762">Claim your seat</a>
       <a class="btn btn-line" data-form="tour" data-wa="Hi Cobalt, I'd like to book a free tour of the co-working space. COWORK" href="https://wa.me/923039866762">Book a free tour</a>
+    </div>
+    <div class="hero-partners" aria-label="Our partners">
+      <span class="hero-partners-label">Partners</span>
+      <div class="hero-logos">
+        <a href="https://mellox.ai/" target="_blank" rel="noopener" aria-label="Mellox AI"><img class="mx" src="img/mellox-mark.svg" alt="" width="349" height="180"><b>Mellox AI</b></a>
+        <a href="https://antrosys.com/" target="_blank" rel="noopener"><img class="antro" src="img/antrosys-logo.webp" alt="AntroSys" width="386" height="72"></a>
+      </div>
     </div>
   </div>
 
@@ -1234,8 +1329,66 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
   </div>
 </section>
 
+<!-- TEAM -->
+<section class="sec founder" id="founder" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="team-head"><span class="pill" id="team-title" data-reveal>Our team</span></div>
+    <div class="team-grid">
+      <article class="person person-lead" id="ashfaq-ahmad-awan">
+        <div class="founder-art" data-reveal>
+          <span class="founder-disc" aria-hidden="true"></span>
+          <div class="founder-cut"><img src="img/founder.webp" width="760" height="693" alt="Ashfaq Ahmad Awan, Founder and Chief Executive Officer of Cobalt Cowork" loading="lazy" decoding="async"></div>
+          <span class="founder-dot a" aria-hidden="true"></span>
+          <span class="founder-dot b" aria-hidden="true"></span>
+        </div>
+        <div class="person-copy">
+<span class="person-kicker" data-reveal>Founder</span>
+          <h3 id="founder-name" data-reveal style="--d:.05s">Ashfaq Ahmad Awan</h3>
+          <p class="founder-role" data-reveal style="--d:.1s">Chief Executive Officer (CEO)</p>
+          <p class="lead" data-reveal style="--d:.15s">Ashfaq started Cobalt with a simple idea: people around Jora Pull and Lahore Cantt should not have to cross the city to find a good place to work. From Cobalt Tower he leads a space where freelancers, students and founders can work, learn and start their companies, at a price they can actually pay.</p>
+          <p class="lead" data-reveal style="--d:.2s">He oversees everything Cobalt offers: dedicated co-working seats from PKR 9,999, the incubation programme for early startups, and hands-on AI and trading courses. Alongside Cobalt, he is CEO of H9 IT Solutions &amp; Marketing.</p>
+        </div>
+      </article>
+      <div class="team-row">
+<article class="person" id="zain-mudassar-iqbal">
+        <div class="founder-art member-art" data-reveal style="--disc: var(--orange); --dot: var(--blue)">
+          <span class="founder-disc" aria-hidden="true"></span>
+          <img class="member-photo" src="img/zain-mudassar-iqbal.webp" width="320" height="320" alt="Zain Mudassar Iqbal, Founding Member and Chief Growth Officer of Cobalt Cowork" loading="lazy" decoding="async">
+          <span class="founder-dot a" aria-hidden="true"></span>
+          <span class="founder-dot b" aria-hidden="true"></span>
+        </div>
+        <div class="person-copy">
+          <div class="person-head">
+<span class="person-kicker" data-reveal>Founding Member</span>
+          <h3 data-reveal style="--d:.05s">Zain Mudassar Iqbal</h3>
+          <p class="founder-role" data-reveal style="--d:.1s">Chief Growth Officer (CGO)</p>
+          </div>
+          <p class="lead" data-reveal style="--d:.15s">Zain leads growth at Cobalt: marketing, partnerships and getting the word out about our seats, incubation and AI courses. He is also Founder &amp; CEO of <a href="https://mellox.ai/" target="_blank" rel="noopener">Mellox AI</a>, the AI marketing platform for agencies and startups that runs Cobalt's marketing, and an AI and machine learning engineer.</p>
+        </div>
+      </article>
+      <article class="person" id="muhammad-umar-riaz">
+        <div class="founder-art member-art" data-reveal style="--disc: var(--blue); --dot: var(--orange)">
+          <span class="founder-disc" aria-hidden="true"></span>
+          <img class="member-photo" src="img/muhammad-umar-riaz.webp" width="256" height="256" alt="Muhammad Umar Riaz, Founding Member and Chief Operating Officer of Cobalt Cowork" loading="lazy" decoding="async">
+          <span class="founder-dot a" aria-hidden="true"></span>
+          <span class="founder-dot b" aria-hidden="true"></span>
+        </div>
+        <div class="person-copy">
+          <div class="person-head">
+<span class="person-kicker" data-reveal>Founding Member</span>
+          <h3 data-reveal style="--d:.05s">Muhammad Umar Riaz</h3>
+          <p class="founder-role" data-reveal style="--d:.1s">Chief Operating Officer (COO)</p>
+          </div>
+          <p class="lead" data-reveal style="--d:.15s">Umar runs day-to-day operations at Cobalt: the co-working floor, member onboarding, the incubation programme and the tech that keeps it all running. He is also Co-Founder &amp; CTO of <a href="https://mellox.ai/" target="_blank" rel="noopener">Mellox AI</a>, founder of the software studio <a href="https://antrosys.com/" target="_blank" rel="noopener">AntroSys</a>, and a software engineer known online as Uncoded Umar.</p>
+        </div>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
-<section class="sec" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+<section class="sec" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq">
     <div class="sec-head">
       <span class="pill" data-reveal>Questions</span>
@@ -1253,25 +1406,6 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
       <details name="faq"><summary>Do you offer startup incubation in Lahore?</summary><p>Yes. Cobalt runs a 6-month incubation program: idea, registration, build, launch and a Demo Day with investors. Packages start from PKR 4,000 a month.</p></details>
       <details name="faq"><summary>Do you teach AI courses in Lahore?</summary><p>Yes. Cobalt runs AI Product Engineer, a 3-month course: build a live AI product, then a guaranteed internship. PKR 22,000 in three payments, 45 seats, no entry test. There is also a free 1-hour AI class. Details at cobaltcowork.com/courses/.</p></details>
       <details name="faq"><summary>Do you help with company registration?</summary><p>Yes. We help with SECP private limited registration, FBR NTN, and US LLC with EIN.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- FOUNDER -->
-<section class="sec founder" id="founder" aria-labelledby="founder-name">
-  <div class="wrap founder-grid">
-    <div class="founder-art" data-reveal>
-      <span class="founder-disc" aria-hidden="true"></span>
-      <div class="founder-cut"><img src="img/founder.webp" width="760" height="693" alt="Ashfaq Ahmad Awan, Founder and CEO of Cobalt Cowork" loading="lazy" decoding="async"></div>
-      <span class="founder-dot a" aria-hidden="true"></span>
-      <span class="founder-dot b" aria-hidden="true"></span>
-    </div>
-    <div class="founder-copy">
-      <span class="pill" data-reveal>Our founder</span>
-      <h2 id="founder-name" data-reveal style="--d:.08s">Ashfaq Ahmad Awan</h2>
-      <p class="founder-role" data-reveal style="--d:.14s">Founder &amp; CEO, Cobalt Cowork</p>
-      <p class="lead" data-reveal style="--d:.2s">He leads Cobalt from Cobalt Tower at Jora Pull: one place where freelancers, students and founders can work, learn and start their companies. He is also CEO of H9 IT Solutions &amp; Marketing.</p>
-      <a class="btn btn-line" data-reveal style="--d:.26s" data-form="tour" data-wa="Hi Cobalt, I'd like to book a free tour of the co-working space. COWORK" href="https://wa.me/923039866762">Come meet the team</a>
     </div>
   </div>
 </section>
@@ -1348,12 +1482,13 @@ if (!/[?&]test\b/.test(location.search) && !/^(localhost|127\.0\.0\.1)$/.test(lo
   </div>
 </footer>
 
-<div class="seat-bar" id="seat-bar">
+<div class="seat-bar" id="seat-bar" data-corner="br" title="Drag me to any corner">
   <p class="p"><b>PKR 9,999 seat</b>Ends in <span data-countdown="short">4 Jan</span></p>
   <a class="wa-round" data-wa="Hi Cobalt, I have a question. WEBSITE" href="https://wa.me/923039866762" aria-label="Chat with Cobalt on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg>
   </a>
   <a class="btn btn-orange" data-form="seat" data-wa="Hi Cobalt, I want the PKR 9,999 co-working seat. COWORK" href="https://wa.me/923039866762">Claim seat</a>
+  <button class="seat-toggle" type="button" aria-expanded="false" aria-controls="seat-bar" aria-label="Show the PKR 9,999 seat offer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 </div>
 
 <a class="wa-float" data-wa="Hi Cobalt, I have a question. WEBSITE" href="https://wa.me/923039866762" aria-label="Chat with Cobalt on WhatsApp">
@@ -1446,6 +1581,48 @@ try { (() => {
   };
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   addEventListener('resize', onScroll);
+
+  // Seat bar: close it for this visit, or drag it to any corner (it snaps to the nearest one and remembers it)
+  try { seatBar.dataset.corner = localStorage.getItem('seatbar-corner') || 'br'; } catch {}
+  const seatToggle = seatBar.querySelector('.seat-toggle');
+  seatToggle.addEventListener('click', () => {
+    const open = seatBar.classList.toggle('open');
+    seatToggle.setAttribute('aria-expanded', open);
+    seatToggle.setAttribute('aria-label', open ? 'Hide the seat offer' : 'Show the PKR 9,999 seat offer');
+  });
+  let drag = null, dragged = false, dragEnd = 0;
+  seatBar.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; dragged = false;
+  });
+  seatBar.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 8) return;
+    if (!dragged) { dragged = true; seatBar.classList.add('dragging'); seatBar.setPointerCapture(drag.id); }
+    seatBar.style.transform = `translate(${dx}px, ${dy}px)`;
+  });
+  const endDrag = () => {
+    if (!drag) return; drag = null;
+    if (!dragged) return;
+    dragged = false; dragEnd = Date.now();
+    const r = seatBar.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const corner = (cy < innerHeight / 2 ? 't' : 'b') + (cx < innerWidth / 2 ? 'l' : 'r');
+    // keep it where it was dropped for one frame, then let it glide into the new corner
+    seatBar.style.transform = ''; seatBar.classList.remove('dragging');
+    seatBar.style.cssText = `left:${r.left}px; top:${r.top}px; right:auto; bottom:auto; transition:none`;
+    seatBar.offsetWidth;
+    const W = innerWidth, H = innerHeight, g = 10, top = 92;
+    const tx = corner.endsWith('l') ? g : W - g - r.width, ty = corner.startsWith('t') ? top : H - g - r.height;
+    seatBar.style.cssText = `left:${r.left}px; top:${r.top}px; right:auto; bottom:auto; transition:left .35s var(--ease), top .35s var(--ease)`;
+    requestAnimationFrame(() => { seatBar.style.left = tx + 'px'; seatBar.style.top = ty + 'px'; });
+    setTimeout(() => { seatBar.style.cssText = ''; seatBar.dataset.corner = corner; }, 380);
+    try { localStorage.setItem('seatbar-corner', corner); } catch {}
+  };
+  seatBar.addEventListener('pointerup', endDrag);
+  seatBar.addEventListener('pointercancel', endDrag);
+  // a drag must never also count as a tap on "Claim seat" or WhatsApp
+  seatBar.addEventListener('click', e => { if (Date.now() - dragEnd < 350) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   onScroll();
 
   // Highlight the nav link for the section on screen
